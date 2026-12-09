@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CrewV — مكتب الرئيس التنفيذي</title>
+<title>CrewV Office</title>
 <link rel="icon" type="image/png" href="sym.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -31,10 +31,17 @@ nav .in{display:flex;gap:2px;align-items:center;max-width:1240px;margin:0 auto;p
 nav a{flex:none;padding:9px 13px;border-radius:10px;color:var(--mute);text-decoration:none;font-weight:500;font-size:14.5px;min-height:44px;display:flex;align-items:center}
 nav a.on{background:var(--soft);color:var(--ink2);font-weight:600}
 .logo{flex:none;height:26px;margin-inline-end:14px;direction:ltr}.logo img{height:26px;display:block}
-.me{margin-inline-start:auto;flex:none;display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mute);padding-inline-start:12px}.me[hidden]{display:none}
-.me label{display:flex;align-items:center;gap:6px}
-.me select{font:inherit;font-size:14px;border:0;background:var(--soft);color:var(--ink);border-radius:10px;padding:6px 8px;min-height:36px}
-.me button{min-height:36px;padding:4px 12px;font-size:13px;background:transparent;color:var(--mute)}
+.brand{flex:none;display:flex;align-items:center;gap:8px;margin-inline-end:14px;direction:ltr}.brand .logo{margin:0}.brand b{font-weight:500;font-size:15px;color:var(--mute);letter-spacing:.02em}
+.acct{margin-inline-start:auto;flex:none;position:relative;padding-inline-start:12px}.acct[hidden]{display:none}
+.acct>button{display:flex;align-items:center;gap:8px;background:transparent;padding:4px 8px;min-height:44px}.acct>button:hover{background:var(--soft)}
+.acct .av{width:32px;height:32px;font-size:14px}.acct .nm{font-size:14px;max-width:12em;overflow:hidden;text-overflow:ellipsis}
+.menu{position:fixed;top:60px;inset-inline-end:max(4vw,16px);z-index:30;background:var(--card);border-radius:16px;box-shadow:0 12px 40px rgba(13,14,17,.16),0 0 0 1px var(--line);padding:8px;min-width:260px}.menu[hidden]{display:none}
+.menu .who{padding:10px 12px 12px;border-bottom:1px solid var(--line);margin-bottom:6px}.menu .who b{display:block;color:var(--ink2)}
+.menu a,.menu button{display:flex;width:100%;align-items:center;justify-content:flex-start;gap:8px;padding:9px 12px;border-radius:10px;background:transparent;color:var(--ink);text-decoration:none;font-size:14px;min-height:40px}.menu a:hover,.menu button:hover{background:var(--soft)}
+.role{display:inline-block;font-size:12px;padding:1px 9px;border-radius:99px;background:var(--soft);color:var(--ink2);white-space:nowrap}.role.admin{background:#ece7ff;color:#4b2bb8}.role.member{background:#e3effe;color:#0f4fb0}.role.viewer{background:#fdeedf;color:#9a4b0b}.role.none{color:var(--mute)}
+body.ro .cell,body.ro [data-set]{pointer-events:none}body.ro .cell{border-bottom-color:transparent}
+body.ro [data-new],body.ro [data-edit],body.ro [data-del],body.ro [data-star],body.ro [data-copy]{display:none!important}
+body:not(.adm) [data-new="people"],body:not(.adm) [data-edit="people"]{display:none!important}
 .brief{background:var(--card);color:var(--ink);border-radius:20px;padding:clamp(22px,3vw,34px);box-shadow:var(--shadow),0 0 0 1px var(--line)}
 .brief .mute{color:var(--mute)}.brief .top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:start}
 .brief .sym{width:clamp(56px,7vw,84px);opacity:.92}
@@ -100,11 +107,11 @@ dialog label{display:grid;gap:4px;font-size:13px;color:var(--mute);font-weight:5
 @media(prefers-reduced-motion:reduce){#toast{transition:none}}
 @media(max-width:1000px){.ns{grid-template-columns:repeat(3,minmax(0,1fr))}.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.grid2,.grid3{grid-template-columns:minmax(0,1fr)}.ns,.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.brief .sym{display:none}.brief .top{grid-template-columns:minmax(0,1fr)}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;white-space:normal;color:var(--mute);font-size:12px;padding-top:8px}.stack td:empty{display:none}dialog .f2{grid-template-columns:minmax(0,1fr)}.me .lbl{display:none}}
+@media(max-width:600px){.brief .sym{display:none}.brief .top{grid-template-columns:minmax(0,1fr)}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;white-space:normal;color:var(--mute);font-size:12px;padding-top:8px}.stack td:empty{display:none}dialog .f2{grid-template-columns:minmax(0,1fr)}.acct .nm,.acct .role,.brand b{display:none}}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
 <body>
-<nav><div class="in"><span class="logo" aria-label="Crewv"><img alt="Crewv" src="logo.png"></span><span id="nav" style="display:contents"></span><span class="me" hidden><label><span class="lbl">أنا</span><select id="me" aria-label="من أنا"></select></label><button type="button" id="logout" title="تسجيل الخروج">خروج</button></span></div></nav>
-<main id="app"><div class="band"><div class="wrap"><h1>مكتب الرئيس التنفيذي</h1><p class="mute">جارٍ تحميل بيانات الشركة…</p></div></div></main>
+<nav><div class="in"><span class="brand"><span class="logo" aria-label="Crewv"><img alt="Crewv" src="logo.png"></span><b>Office</b></span><span id="nav" style="display:contents"></span><span class="acct" hidden><button type="button" id="acctBtn" aria-haspopup="true" aria-expanded="false" aria-controls="acctMenu"></button></span></div></nav><div class="menu" id="acctMenu" hidden></div>
+<main id="app"><div class="band"><div class="wrap"><h1>CrewV Office</h1><p class="mute">جارٍ تحميل بيانات الشركة…</p></div></div></main>
 <dialog id="dlg"><form id="dform" method="dialog"></form></dialog>
 <div id="toast" role="status" aria-live="polite"></div>
 <template id="sym"><img class="sym" alt="" src="sym.png"></template>
@@ -112,24 +119,29 @@ dialog label{display:grid;gap:4px;font-size:13px;color:var(--mute);font-weight:5
 {
 const COLS=['people','projects','tasks','txns','deals','goals','log'];
 const D=Object.fromEntries(COLS.map(c=>[c,{}]));let SET={company:'Crewv',currency:'SAR',opening:null,openingDate:null,plannedBurn:null};
-const OPT={status:['مفتوحة','قيد التنفيذ','انتظار','معلقة','مكتملة'],pri:['P0','P1','P2'],pstatus:['نشط','مخطط','متوقف','مكتمل','مؤرشف'],kind:['out','in'],tstatus:['مدفوع','مستحق','تقديري'],stage:['استهداف','إعداد عرض','عرض مقدم','تأهيل وتفاوض','تعاقد','تحصيل','مفقودة'],gstatus:['مقترح','على المسار','متعثر','محقق'],ltype:['قرار','خطر','اجتماع','ملاحظة'],lstatus:['مفتوح','مقترح','مطلوب','مجدول','تحت المعالجة','خطة مؤكدة','مؤكد','تم','مغلق'],lvl:['','حرج','مرتفع','متوسط','منخفض']};
-const LBL={kind:{out:'مصروف',in:'إيراد'}};
+const OPT={status:['مفتوحة','قيد التنفيذ','انتظار','معلقة','مكتملة'],pri:['P0','P1','P2'],pstatus:['نشط','مخطط','متوقف','مكتمل','مؤرشف'],kind:['out','in'],tstatus:['مدفوع','مستحق','تقديري'],stage:['استهداف','إعداد عرض','عرض مقدم','تأهيل وتفاوض','تعاقد','تحصيل','مفقودة'],gstatus:['مقترح','على المسار','متعثر','محقق'],ltype:['قرار','خطر','اجتماع','ملاحظة'],lstatus:['مفتوح','مقترح','مطلوب','مجدول','تحت المعالجة','خطة مؤكدة','مؤكد','تم','مغلق'],lvl:['','حرج','مرتفع','متوسط','منخفض'],access:['admin','member','viewer','none']};
+const LBL={kind:{out:'مصروف',in:'إيراد'},access:{admin:'مدير النظام',member:'عضو',viewer:'مشاهد',none:'بدون دخول'}};
+const ROLE_HELP={admin:'كل الصلاحيات، ويضيف المستخدمين ويحدد صلاحياتهم.',member:'يضيف ويعدّل المشاريع والمهام والمالية والمبيعات والأهداف والسجل.',viewer:'يشاهد فقط بدون أي تعديل.',none:'لا يستطيع الدخول للنظام.'};
 const SC={'مكتملة':'var(--s-done)','قيد التنفيذ':'var(--s-prog)','انتظار':'var(--s-wait)','معلقة':'var(--s-hold)','مفتوحة':'var(--s-open)','نشط':'var(--s-prog)','مخطط':'var(--s-open)','متوقف':'var(--s-hold)','مكتمل':'var(--s-done)','مؤرشف':'var(--s-open)','مدفوع':'var(--s-done)','مستحق':'var(--s-wait)','تقديري':'var(--s-open)','على المسار':'var(--s-done)','محقق':'var(--s-done)','متعثر':'var(--s-hold)','مقترح':'var(--s-wait)','مفتوح':'var(--s-wait)','مطلوب':'var(--s-wait)','مجدول':'var(--s-prog)','تحت المعالجة':'var(--s-prog)','خطة مؤكدة':'var(--s-done)','مؤكد':'var(--s-done)','تم':'var(--s-done)','مغلق':'var(--s-done)','حرج':'var(--s-hold)','مرتفع':'var(--s-wait)','متوسط':'var(--s-prog)','منخفض':'var(--s-open)','تعاقد':'var(--s-done)','تحصيل':'var(--s-done)','مفقودة':'var(--s-hold)'};
 const ST=['مكتملة','قيد التنفيذ','انتظار','معلقة','مفتوحة'];
 const F={
  projects:[['name','اسم المشروع','t',1],['code','الرمز المختصر','t'],['lead','القائد','person'],['status','الحالة','s','pstatus'],['start','البداية','d'],['end','النهاية','d'],['budget','الميزانية','n'],['outcome','المخرج المتوقع','t',1]],
  tasks:[['title','المهمة','t',1],['project','المشروع','project'],['assignee','المسؤول','person'],['priority','الأولوية','s','pri'],['status','الحالة','s','status'],['due','الموعد','d'],['dep','تعتمد على (أرقام مهام أو جهة)','t'],['out','المخرج / معيار الإنجاز','t',1]],
- people:[['name','الاسم','t',1],['role','الدور','t'],['email','البريد الإلكتروني (للدخول للنظام)','e'],['capacity','التفرغ %','p'],['note','ملاحظات','t',1]],
+ people:[['name','الاسم','t',1],['role','الدور','t'],['email','البريد الإلكتروني (للدخول للنظام)','e'],['access','الصلاحية في النظام','s','access'],['capacity','التفرغ %','p'],['note','ملاحظات','t',1]],
  txns:[['date','التاريخ','d'],['kind','النوع','s','kind'],['amount','المبلغ','n'],['status','الحالة','s','tstatus'],['category','الفئة','t'],['project','المشروع','project'],['party','الطرف / المورد','t'],['note','ملاحظة','t',1]],
  deals:[['org','الجهة','t',1],['sector','القطاع','t'],['stage','المرحلة','s','stage'],['owner','المسؤول','person'],['value','القيمة السنوية','n'],['prob','احتمال الإغلاق %','p'],['next','الخطوة التالية','t'],['nextDate','موعدها','d'],['src','مصدر / رابط','t',1]],
  goals:[['title','الهدف','t',1],['owner','المسؤول','person'],['target','المستهدف','n'],['actual','الفعلي','n'],['unit','الوحدة','t'],['due','الموعد','d'],['status','الحالة','s','gstatus'],['project','المشروع','project']],
  log:[['type','النوع','s','ltype'],['title','العنوان','t',1],['status','الحالة','s','lstatus'],['level','المستوى (للمخاطر)','s','lvl'],['owner','المسؤول','t'],['project','المشروع','project'],['date','التاريخ','d'],['detail','التفاصيل / المعالجة','t',1],['next','الخطوة التالية','t',1]]};
 const NOUN={projects:'مشروع',tasks:'مهمة',people:'عضو فريق',txns:'حركة مالية',deals:'فرصة',goals:'هدف',log:'سجل'};
 const CFG=window.CREWV_CONFIG||{};
-let sb=null,user=null,mode='loading',gateMsg='',lastLoad=0;
+let sb=null,user=null,mode='loading',gateMsg='',lastLoad=0,ACCESS=null,ACCTS=null,OWNERS=[];
+const isAdmin=()=>ACCESS==='admin',canEdit=c=>c==='people'?ACCESS==='admin':ACCESS==='admin'||ACCESS==='member';
+const isOwner=p=>!!(p&&p.email&&OWNERS.includes(String(p.email).toLowerCase()));
+const accessOf=p=>isOwner(p)?'admin':p&&p.email?(p.access||'member'):'none';
+const roleTag=a=>`<span class="role ${a}">${LBL.access[a]||a}</span>`;
 const UI=(()=>{try{return JSON.parse(localStorage.getItem('crewv-erp-ui')||'{}')}catch(e){return{}}})();
-UI.f=UI.f||{q:'',project:'',assignee:'',pri:'',status:'',quick:''};UI.tv=UI.tv||'table';UI.me=UI.me||'abdullah';UI.lt=UI.lt||'';
-const saveUI=()=>{try{localStorage.setItem('crewv-erp-ui',JSON.stringify(UI))}catch(e){}};
+UI.f=UI.f||{q:'',project:'',assignee:'',pri:'',status:'',quick:''};UI.tv=UI.tv||'table';UI.me=null;UI.lt=UI.lt||'';
+const saveUI=()=>{try{const{me,...rest}=UI;localStorage.setItem('crewv-erp-ui',JSON.stringify(rest))}catch(e){}};
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=(n,d=0)=>n==null||n===''||isNaN(n)?'—':Number(n).toLocaleString('en-US',{maximumFractionDigits:d});
@@ -148,11 +160,12 @@ const projects=()=>L('projects').sort((a,b)=>(a.order??99)-(b.order??99));
 let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2400)}
 /* ---------- shared storage (Supabase) ---------- */
 const row=(c,id,data)=>({collection:c,id,data,updated_by:user?.email||null});
-async function put(c,id,patch,replace){if(mode!=='cloud'){toast('لحظة، ما زالت البيانات تُحمَّل');return}
+const deny=c=>{toast(c==='people'?'إدارة المستخدمين لمدير النظام فقط':'صلاحيتك مشاهدة فقط');render()};
+async function put(c,id,patch,replace){if(mode!=='cloud'){toast('لحظة، ما زالت البيانات تُحمَّل');return}if(!canEdit(c))return deny(c);
  const cur=replace?{...patch}:{...(D[c][id]||{}),...patch};for(const k in cur)if(cur[k]===undefined)delete cur[k];if(c==='tasks')cur.updated=TODAY;D[c][id]=cur;render();
  const{error}=await sb.from('records').upsert(row(c,id,cur));toast(error?'تعذّر الحفظ: '+error.message:'تم الحفظ')}
-async function del(c,id){if(mode!=='cloud')return;delete D[c][id];render();const{error}=await sb.from('records').delete().match({collection:c,id});toast(error?'تعذّر الحذف: '+error.message:'تم الحذف')}
-async function putSet(){render();const{error}=await sb.from('records').upsert(row('settings','main',SET));toast(error?'تعذّر الحفظ: '+error.message:'تم الحفظ')}
+async function del(c,id){if(mode!=='cloud')return;if(!canEdit(c))return deny(c);delete D[c][id];render();const{error}=await sb.from('records').delete().match({collection:c,id});toast(error?'تعذّر الحذف: '+error.message:'تم الحذف')}
+async function putSet(){if(!canEdit('settings')){loadAll().then(()=>deny('settings'));return}render();const{error}=await sb.from('records').upsert(row('settings','main',SET));toast(error?'تعذّر الحفظ: '+error.message:'تم الحفظ')}
 const newId=p=>p+'-'+Date.now().toString(36).slice(-5).toUpperCase();
 function opts(o){if(o==='person')return[['','غير معين'],...people().map(p=>[p.id,p.name])];if(o==='project')return[['','بدون مشروع'],...projects().map(p=>[p.id,p.name])];return(OPT[o]||[]).map(x=>[x,LBL[o]?.[x]??(x===''?'—':x)])}
 function cellH(c,r,[k,lab,t,o]){const v=r[k];const a=`data-c="${c}" data-i="${esc(r.id)}" data-k="${k}" data-t="${t}" aria-label="${esc(lab)}"`;
@@ -199,8 +212,8 @@ V.home=()=>{const m=TM(),f=FIN();const act=projects().filter(p=>p.status==='نش
  const decs=L('log').filter(l=>l.type==='قرار'&&['مفتوح','مقترح'].includes(l.status));const risks=L('log').filter(l=>l.type==='خطر'&&l.status!=='مغلق'&&l.status!=='تم').sort((a,b)=>OPT.lvl.indexOf(a.level)-OPT.lvl.indexOf(b.level));
  const goals=L('goals');const deals=L('deals').filter(d=>d.stage!=='مفقودة');const wt=deals.reduce((a,d)=>a+(d.value&&d.prob!=null?d.value*d.prob:0),0);
  if(!m.ts.length&&!projects().length)return`<div class="band"><div class="wrap"><div class="card empty"><h1>ابدأ بأول مشروع</h1><p class="mute">أنشئ مشروعًا، ثم أضف مهامه ووزّعها على فريقك.</p><button type="button" class="pri" data-new="projects">+ مشروع جديد</button> <button type="button" data-new="people">+ عضو فريق</button></div></div></div>`;
- return`<div class="band"><div class="wrap"><div class="brief"><div class="top"><div><p class="mute sm" style="margin:0 0 8px">${esc(SET.company||'Crewv')} · ${esc(TODAY)} · مرحبًا ${esc(PN(me))}</p>
- <h1>${myWeek.length?`${myWeek.length} مهام عليك هذا الأسبوع`:'لا شيء مستحق عليك هذا الأسبوع'}${m.late.length?`، و${m.late.length} متأخرة في الشركة`:''}</h1>
+ return`<div class="band"><div class="wrap"><div class="brief"><div class="top"><div><p class="mute sm" style="margin:0 0 8px">${esc(SET.company||'Crewv')} Office · ${esc(TODAY)} · مرحبًا ${esc(me?PN(me):(user?.email||''))}</p>${me?'':`<div class="note" style="margin:0 0 12px">حسابك غير مربوط ببطاقة في الفريق، لذلك «مهامي» فارغة.${isAdmin()?' اكتب بريدك في بطاقتك من <a href="#users">المستخدمون</a>.':' اطلب من مدير النظام ربط بريدك ببطاقتك.'}</div>`}
+ <h1>${!me?'نظرة على الشركة':myWeek.length?`${myWeek.length} مهام عليك هذا الأسبوع`:'لا شيء مستحق عليك هذا الأسبوع'}${m.late.length?`، و${m.late.length} متأخرة في الشركة`:''}</h1>
  <p class="mute" style="margin:10px 0 0">${act.length} مشاريع نشطة · ${m.open.length} مهمة مفتوحة · ${decs.length} قرارات تنتظر الحسم</p></div><div>${$('#sym').innerHTML}</div></div>
  <div class="ns"><a class="kv" href="#tasks" data-quick="open"><b>${m.open.length}</b><span>مهام مفتوحة</span></a><a class="kv" href="#tasks" data-quick="late"><b>${m.late.length}</b><span>متأخرة</span></a><a class="kv" href="#tasks" data-quick="week"><b>${m.week.length}</b><span>مستحقة خلال 7 أيام</span></a><a class="kv" href="#finance"><b>${f.bal==null?'—':fmt(f.bal)}</b><span>${f.bal==null?'الرصيد غير مُدخل':'الرصيد '+esc(SET.currency)}</span></a><a class="kv" href="#finance"><b>${f.run==null?'—':fmt(f.run,1)}</b><span>Runway بالأشهر</span></a><a class="kv" href="#sales"><b>${fmt(wt)}</b><span>فرص مرجّحة ${esc(SET.currency)}</span></a></div>
  <div class="stripe" aria-hidden="true"><i style="background:var(--sari)"></i><i style="background:var(--rakan)"></i><i style="background:var(--suhail)"></i><i style="background:var(--muzna)"></i><i style="background:var(--dana)"></i></div></div>
@@ -231,9 +244,9 @@ V.tasks=()=>{const m=TM(),f=UI.f;const list=taskFilter(m).sort(byDue);
  return`<div class="band"><div class="wrap"><div class="head"><h1>المهام</h1><span style="display:flex;gap:8px"><button type="button" class="pri" data-new="tasks">+ مهمة</button><button type="button" data-copy>نسخ للإكسل</button></span></div>
  <div class="bar"><input type="search" data-f="q" placeholder="ابحث بالعنوان أو الرقم…" value="${esc(f.q)}" aria-label="بحث">${sel('project','المشروع',projects().map(p=>[p.id,p.name]))}${sel('assignee','المسؤول',people().map(p=>[p.id,p.name]))}${sel('pri','الأولوية',OPT.pri.map(x=>[x,x]))}${sel('status','الحالة',OPT.status.map(x=>[x,x]))}</div>
  <div class="bar">${quick.map(([k,l])=>`<button type="button" class="chip ${f.quick===k?'on':''}" data-quick="${k}">${l}</button>`).join('')}<span style="margin-inline-start:auto" class="sm mute num">${fr(list.length,m.ts.length)}</span><button type="button" class="chip ${UI.tv==='table'?'on':''}" data-tv="table">جدول</button><button type="button" class="chip ${UI.tv==='board'?'on':''}" data-tv="board">لوحة</button></div>${body}</div></div>`};
-V.team=()=>{const m=TM();return`<div class="band"><div class="wrap"><div class="head"><div><h1>الفريق</h1><p class="mute" style="margin:4px 0 0">من يحمل ماذا. اضغط على الاسم لرؤية مهامه. لإعطاء أحد صلاحية الدخول للنظام، أضف بريده الإلكتروني في بطاقته.</p></div><button type="button" class="pri" data-new="people">+ عضو فريق</button></div>
+V.team=()=>{const m=TM();return`<div class="band"><div class="wrap"><div class="head"><div><h1>الفريق</h1><p class="mute" style="margin:4px 0 0">من يحمل ماذا. اضغط «عرض مهامه» لرؤية مهام أي عضو. الدخول للنظام والصلاحيات تُدار من صفحة «المستخدمون».</p></div><button type="button" class="pri" data-new="people">+ عضو فريق</button></div>
  <div class="grid3">${people().map(p=>{const ts=m.ts.filter(t=>t.assignee===p.id),op=ts.filter(t=>t.status!=='مكتملة');const lead=projects().filter(x=>x.lead===p.id);return`<div class="card"><div style="display:flex;gap:12px;align-items:center"><span class="av">${esc((p.name||'?').trim()[0])}</span><div class="grow"><h3>${esc(p.name)}</h3><span class="sm mute">${esc(p.role||'')}${p.capacity!=null?` · تفرغ ${pct(p.capacity)}`:''}</span></div><button type="button" data-edit="people" data-i="${esc(p.id)}">تعديل</button></div>
- <div style="margin:14px 0 8px">${sbar(ts)}</div><p class="sm" style="margin:0">${op.length} مفتوحة · ${op.filter(t=>t.due&&t.due<TODAY).length} متأخرة · ${op.filter(t=>t.due&&t.due<=W7).length} هذا الأسبوع</p>${lead.length?`<p class="sm mute" style="margin:4px 0 0">يقود: ${esc(lead.map(x=>x.name).join('، '))}</p>`:''}${p.note?`<p class="sm mute" style="margin:4px 0 0">${esc(p.note)}</p>`:''}<p class="sm" style="margin:4px 0 0">${p.email?`<span class="mute">الدخول للنظام:</span> <bdi dir="ltr">${esc(p.email)}</bdi>`:'<span class="mute">لا يملك دخولًا للنظام بعد (أضف بريده من «تعديل»)</span>'}</p><button type="button" class="chip" style="margin-top:10px" data-person="${esc(p.id)}">عرض مهامه</button></div>`}).join('')}</div>
+ <div style="margin:14px 0 8px">${sbar(ts)}</div><p class="sm" style="margin:0">${op.length} مفتوحة · ${op.filter(t=>t.due&&t.due<TODAY).length} متأخرة · ${op.filter(t=>t.due&&t.due<=W7).length} هذا الأسبوع</p>${lead.length?`<p class="sm mute" style="margin:4px 0 0">يقود: ${esc(lead.map(x=>x.name).join('، '))}</p>`:''}${p.note?`<p class="sm mute" style="margin:4px 0 0">${esc(p.note)}</p>`:''}<p class="sm" style="margin:4px 0 0">${roleTag(accessOf(p))}</p><button type="button" class="chip" style="margin-top:10px" data-person="${esc(p.id)}">عرض مهامه</button></div>`}).join('')}</div>
  ${(()=>{const un=m.open.filter(t=>!t.assignee||!D.people[t.assignee]);return un.length?`<section><h2 style="margin-bottom:10px">مهام بلا مسؤول (${un.length})</h2>${taskTable(un)}</section>`:''})()}</div></div>`};
 function txTable(list,hideProj){const cols=[['date','التاريخ','d'],['kind','النوع','s','kind'],['amount','المبلغ','n'],['status','الحالة','s','tstatus'],['category','الفئة','t'],['party','الطرف','t']];if(!hideProj)cols.push(['project','المشروع','project']);cols.push(['note','ملاحظة','t']);return T('txns',cols,list,r=>`<button type="button" data-del="txns" data-i="${esc(r.id)}">حذف</button>`,'لا حركات مالية بعد.')}
 V.finance=()=>{const f=FIN();const mx=Math.max(1,...f.by.map(x=>Math.max(x.inn,x.out)));const cats={};f.tx.filter(t=>t.kind!=='in'&&typeof t.amount==='number').forEach(t=>cats[t.category||'أخرى']=(cats[t.category||'أخرى']||0)+t.amount);const ct=Object.entries(cats).sort((a,b)=>b[1]-a[1]);const ctMax=Math.max(1,...ct.map(x=>x[1]));
@@ -259,15 +272,36 @@ V.log=()=>{const types=[['','الكل'],...OPT.ltype.map(x=>[x,x])];const list=L
  return`<div class="band"><div class="wrap"><div class="head"><div><h1>السجل</h1><p class="mute" style="margin:4px 0 0">القرارات والمخاطر والاجتماعات والملاحظات، مربوطة بالمشاريع.</p></div><button type="button" class="pri" data-new="log">+ إضافة للسجل</button></div>
  <div class="bar">${types.map(([k,l])=>`<button type="button" class="chip ${UI.lt===k?'on':''}" data-lt="${k}">${l}${k?` (${L('log').filter(x=>x.type===k).length})`:''}</button>`).join('')}</div>
  ${T('log',[['type','النوع','r',r=>`<span class="sm">${esc(r.type)}</span>`],['title','العنوان','r',r=>`<b>${esc(r.title)}</b>${r.detail?`<div class="t-out">${esc(r.detail)}</div>`:''}`],['level','المستوى','r',r=>pill(r.level)],['status','الحالة','s','lstatus'],['owner','المسؤول','r'],['project','المشروع','r',r=>esc(r.project?PJN(r.project):'')],['next','الخطوة التالية','t']],list,editBtn('log'))}</div></div>`};
+V.users=()=>{if(!isAdmin())return V.home();const ps=people().map(p=>({...p,access:accessOf(p)}));const acc=e=>ACCTS&&e?ACCTS.find(a=>a.email===String(e).toLowerCase()):null;const adm=isAdmin();
+ const st=p=>{if(!p.email||accessOf(p)==='none')return'<span class="mute sm">بدون دخول</span>';const a=acc(p.email);if(!ACCTS)return'<span class="mute sm">—</span>';return a?(a.confirmed?`<span class="sm" style="color:var(--ok)">✓ مفعّل</span>${a.last_sign_in?`<div class="t-out">آخر دخول <bdi dir="ltr">${esc(a.last_sign_in.slice(0,10))}</bdi></div>`:''}`:'<span class="sm" style="color:var(--s-wait)">بانتظار تأكيد البريد</span>'):'<span class="sm mute">لم يسجّل بعد</span>'};
+ const cols=adm?[['name','الاسم','t'],['role','المسمى الوظيفي','t'],['email','البريد الإلكتروني','e'],['access','الصلاحية','r',p=>isOwner(p)?`${roleTag('admin')} <span class="sm mute">مالك النظام</span>`:cellH('people',p,['access','الصلاحية','s','access'])],['st','حالة الحساب','r',st]]:[['name','الاسم','r'],['role','المسمى الوظيفي','r'],['access','الصلاحية','r',p=>roleTag(accessOf(p))]];
+ const counts=OPT.access.map(a=>[a,ps.filter(p=>accessOf(p)===a).length]);
+ return`<div class="band"><div class="wrap"><div class="head"><div><h1>المستخدمون والصلاحيات</h1><p class="mute" style="margin:4px 0 0">${adm?'أضف أعضاء الفريق وحدد صلاحية كل واحد. كل شخص يدخل بحسابه ويرى صلاحيته فقط.':'أعضاء الفريق وصلاحياتهم. التعديل لمدير النظام.'}</p></div>${adm?'<span style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="pri" data-new="people">+ مستخدم جديد</button><button type="button" data-invite>نسخ رسالة الدعوة</button></span>':''}</div>
+ <div class="kpis">${counts.map(([a,n])=>`<div class="card"><b>${n}</b><span>${LBL.access[a]}</span></div>`).join('')}</div>
+ <section>${T('people',cols,ps,adm?editBtn('people'):null,'لا مستخدمين بعد.')}</section>
+ <section class="card"><h2 style="margin-bottom:8px">الصلاحيات</h2><ul class="list">${OPT.access.map(a=>`<li><span style="width:8em">${roleTag(a)}</span><span class="grow sm">${ROLE_HELP[a]}</span></li>`).join('')}</ul>
+ ${adm?'<p class="sm mute" style="margin:10px 0 0">لإضافة شخص: «+ مستخدم جديد» واكتب بريده واختر صلاحيته، ثم أرسل له رسالة الدعوة. يفتح الرابط ويضغط «إنشاء حساب» بنفس البريد. لسحب الدخول اختر «بدون دخول».</p>':''}</section></div></div>`};
+/* ---------- account menu ---------- */
+function acctRender(){const box=$('.acct');box.hidden=!user;if(!user){$('#acctMenu').hidden=true;return}
+ const me=UI.me&&P(UI.me);const name=me?.name||user.email;const a=ACCESS||'none';
+ $('#acctBtn').innerHTML=`<span class="av">${esc((name||'?').trim()[0].toUpperCase())}</span><span class="nm">${esc(name)}</span>${mode==='cloud'?roleTag(a):''}<span aria-hidden="true" class="mute">▾</span>`;
+ $('#acctMenu').innerHTML=`<div class="who"><b>${esc(name)}</b><bdi dir="ltr" class="sm mute">${esc(user.email||'')}</bdi>${mode==='cloud'?`<div style="margin-top:6px">${roleTag(a)}</div>`:''}</div>${mode==='cloud'&&isAdmin()?'<a href="#users" data-acct="close">المستخدمون والصلاحيات</a>':''}<button type="button" data-acct="pw">تغيير كلمة المرور</button><button type="button" data-acct="out">تسجيل الخروج</button>`}
+const menuOpen=o=>{$('#acctMenu').hidden=!o;$('#acctBtn').setAttribute('aria-expanded',String(o))};
+$('#acctBtn').addEventListener('click',e=>{e.stopPropagation();menuOpen($('#acctMenu').hidden)});
+document.addEventListener('click',e=>{if(!e.target.closest('#acctMenu,#acctBtn'))menuOpen(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')menuOpen(false)});
+$('#acctMenu').addEventListener('click',e=>{const b=e.target.closest('[data-acct]');if(!b)return;const k=b.dataset.acct;menuOpen(false);
+ if(k==='out')sb.auth.signOut();
+ if(k==='pw'){$('#dform').innerHTML=`<h2>تغيير كلمة المرور</h2><label>كلمة المرور الجديدة<input name="password" type="password" minlength="8" autocomplete="new-password" required dir="ltr"></label><div class="bar" style="justify-content:flex-end;margin:0"><button value="cancel" formnovalidate>إلغاء</button><button class="pri" value="ok">حفظ</button></div>`;$('#dform').dataset.c='pw';$('#dlg').showModal()}});
 /* ---------- sign-in gate ---------- */
 function gate(){const box=(h,b)=>`<div class="band"><div class="gate"><div class="card"><img src="sym.png" alt="" style="width:56px;display:block;margin-bottom:14px"><h1>${h}</h1>${b}</div></div></div>`;
  const err=gateMsg?`<p class="err" role="alert">${esc(gateMsg)}</p>`:'';
  if(mode==='config')return box('الربط بقاعدة البيانات غير مكتمل',`<p class="mute">لم تُضبط متغيرات Supabase في إعدادات النشر (SUPABASE_URL و SUPABASE_PUBLISHABLE_KEY). أضفها في Vercel ثم أعد النشر.</p>`);
- if(mode==='loading')return box('مكتب الرئيس التنفيذي','<p class="mute">جارٍ تحميل بيانات الشركة…</p>');
+ if(mode==='loading')return box('CrewV Office','<p class="mute">جارٍ تحميل بيانات الشركة…</p>');
  if(mode==='error')return box('تعذّر تحميل البيانات',`<p class="mute">تحقق من الاتصال ثم أعد المحاولة.</p>${err}<div class="acts" style="margin-top:12px"><button type="button" class="pri" data-gate="retry">إعادة المحاولة</button><button type="button" data-gate="out">تسجيل الخروج</button></div>`);
- if(mode==='denied')return box('حسابك غير مضاف للفريق بعد',`<p class="mute">دخلت بالبريد <bdi dir="ltr">${esc(user?.email||'')}</bdi>، لكنه غير مسجل لأي عضو في الفريق. اطلب من أحد أعضاء الفريق إضافة هذا البريد في بطاقتك بصفحة «الفريق»، ثم أعد المحاولة.</p><div class="acts" style="margin-top:12px"><button type="button" class="pri" data-gate="retry">إعادة المحاولة</button><button type="button" data-gate="out">تسجيل الخروج</button></div>`);
+ if(mode==='denied')return box('حسابك غير مضاف للفريق بعد',`<p class="mute">دخلت بالبريد <bdi dir="ltr">${esc(user?.email||'')}</bdi>، لكنه غير مضاف للنظام أو صلاحيته «بدون دخول». اطلب من مدير النظام إضافتك من صفحة «المستخدمون»، ثم أعد المحاولة.</p><div class="acts" style="margin-top:12px"><button type="button" class="pri" data-gate="retry">إعادة المحاولة</button><button type="button" data-gate="out">تسجيل الخروج</button></div>`);
  if(mode==='recover')return box('اختر كلمة مرور جديدة',`<form id="gform" data-kind="recover"><label>كلمة المرور الجديدة<input name="password" type="password" minlength="8" autocomplete="new-password" required></label>${err}<div class="acts"><button class="pri" value="set">حفظ كلمة المرور</button></div></form>`);
- return box('تسجيل الدخول',`<p class="mute" style="margin:6px 0 0">نظام تشغيل ${esc(SET.company||'Crewv')}. ادخل ببريدك وكلمة المرور.</p><form id="gform" data-kind="auth"><label>البريد الإلكتروني<input name="email" type="email" autocomplete="email" required></label><label>كلمة المرور (اخترها بنفسك أول مرة)<input name="password" type="password" minlength="8" autocomplete="current-password" required></label>${err}<div class="acts"><button class="pri" value="in">دخول</button><button value="up">إنشاء حساب</button></div><button type="button" class="link" data-gate="reset">نسيت كلمة المرور؟</button></form><div class="note" style="margin-top:14px"><b>أول مرة؟</b> اكتب بريدك، واختر أي كلمة مرور جديدة (8 أحرف أو أكثر)، ثم اضغط «إنشاء حساب». ستصلك رسالة تأكيد على بريدك، افتحها ثم ارجع واضغط «دخول».</div><p class="sm mute" style="margin:10px 0 0">الدخول للبيانات متاح فقط لمن أُضيف بريده في صفحة «الفريق».</p>`)}
+ return box('تسجيل الدخول',`<p class="mute" style="margin:6px 0 0">CrewV Office، نظام إدارة المهام والمتابعة لفريق Crewv. ادخل ببريدك وكلمة المرور.</p><form id="gform" data-kind="auth"><label>البريد الإلكتروني<input name="email" type="email" autocomplete="email" required></label><label>كلمة المرور (اخترها بنفسك أول مرة)<input name="password" type="password" minlength="8" autocomplete="current-password" required></label>${err}<div class="acts"><button class="pri" value="in">دخول</button><button value="up">إنشاء حساب</button></div><button type="button" class="link" data-gate="reset">نسيت كلمة المرور؟</button></form><div class="note" style="margin-top:14px"><b>أول مرة؟</b> اكتب بريدك، واختر أي كلمة مرور جديدة (8 أحرف أو أكثر)، ثم اضغط «إنشاء حساب». ستصلك رسالة تأكيد على بريدك، افتحها ثم ارجع واضغط «دخول».</div><p class="sm mute" style="margin:10px 0 0">الدخول متاح فقط لمن أضافه مدير النظام في صفحة «المستخدمون».</p>`)}
 const AUTHMSG=m=>/Invalid login/i.test(m)?'البريد أو كلمة المرور غير صحيحة.':/not confirmed/i.test(m)?'لم يتم تأكيد البريد بعد. افتح رسالة التأكيد في بريدك.':/already registered/i.test(m)?'هذا البريد مسجل مسبقًا. استخدم «دخول».':/rate limit/i.test(m)?'محاولات كثيرة. انتظر قليلًا ثم حاول.':/at least/i.test(m)?'كلمة المرور قصيرة (8 أحرف على الأقل).':m;
 document.addEventListener('submit',async e=>{const fm=e.target;if(fm.id!=='gform')return;e.preventDefault();const v=e.submitter?.value;const btns=fm.querySelectorAll('button');btns.forEach(b=>b.disabled=true);gateMsg='';
  const email=fm.email?.value.trim().toLowerCase(),password=fm.password.value;let r;
@@ -276,24 +310,26 @@ document.addEventListener('submit',async e=>{const fm=e.target;if(fm.id!=='gform
  else r=await sb.auth.signInWithPassword({email,password});
  if(r.error){gateMsg=AUTHMSG(r.error.message);render()}}catch(x){gateMsg=String(x.message||x);render()}finally{btns.forEach(b=>b.disabled=false)}});
 /* ---------- dialog ---------- */
-function openDlg(c,id,pre={}){const isNew=!id;const r=id?{...D[c][id],id}:{...{tasks:{status:'مفتوحة',priority:'P1',assignee:UI.me},projects:{status:'نشط',lead:UI.me,start:TODAY},txns:{date:TODAY,kind:'out',status:'مدفوع'},deals:{stage:'استهداف',owner:UI.me},goals:{status:'مقترح',owner:UI.me},log:{type:'قرار',status:'مفتوح',date:TODAY},people:{capacity:1}}[c],...pre};
+function openDlg(c,id,pre={}){const isNew=!id;const r=id?{...D[c][id],id}:{...{tasks:{status:'مفتوحة',priority:'P1',assignee:UI.me},projects:{status:'نشط',lead:UI.me,start:TODAY},txns:{date:TODAY,kind:'out',status:'مدفوع'},deals:{stage:'استهداف',owner:UI.me},goals:{status:'مقترح',owner:UI.me},log:{type:'قرار',status:'مفتوح',date:TODAY},people:{capacity:1,access:'member'}}[c],...pre};if(c==='people'&&!r.access)r.access=r.email?'member':'none';
  $('#dform').innerHTML=`<h2>${isNew?'إضافة':'تعديل'} ${NOUN[c]} ${id?`<span class="idc">${esc(id)}</span>`:''}</h2><div class="f2">${F[c].map(([k,l,t,o])=>{const v=r[k];let inp;
  if(t==='s'||t==='person'||t==='project')inp=`<select name="${k}" data-t="${t}">${opts(t==='s'?o:t).map(([x,lb])=>`<option value="${esc(x)}"${String(v??'')===x?' selected':''}>${esc(lb)}</option>`).join('')}</select>`;
  else inp=`<input name="${k}" data-t="${t}" type="${t==='d'?'date':t==='n'||t==='p'?'number':t==='e'?'email':'text'}" step="any" ${t==='e'?'dir="ltr" autocomplete="off"':''} value="${t==='p'?(v==null?'':Math.round(v*100)):esc(v??'')}" ${o===1&&k!=='out'&&k!=='note'&&k!=='detail'&&k!=='next'&&k!=='outcome'&&k!=='src'?'required':''}>`;
  return`<label style="${o===1?'grid-column:1/-1':''}">${l}${inp}</label>`}).join('')}</div>
  <div class="bar" style="justify-content:space-between;margin:0"><span>${!isNew?`<button type="button" data-del="${c}" data-i="${esc(id)}">حذف</button>`:''}</span><span style="display:flex;gap:8px"><button value="cancel" formnovalidate>إلغاء</button><button class="pri" value="ok">حفظ</button></span></div>`;
  $('#dform').dataset.c=c;$('#dform').dataset.id=id||'';$('#dlg').showModal()}
-$('#dform').addEventListener('submit',e=>{const fm=e.target;if(e.submitter?.value!=='ok')return;const c=fm.dataset.c;const out={};for(const el of fm.querySelectorAll('[name]'))out[el.name]=parse(el.dataset.t,el.value);
+$('#dform').addEventListener('submit',e=>{const fm=e.target;if(e.submitter?.value!=='ok')return;const c=fm.dataset.c;
+ if(c==='pw'){sb.auth.updateUser({password:fm.password.value}).then(({error})=>toast(error?AUTHMSG(error.message):'تم تغيير كلمة المرور'));return}const out={};for(const el of fm.querySelectorAll('[name]'))out[el.name]=parse(el.dataset.t,el.value);
  let id=fm.dataset.id;if(!id){id=newId({tasks:'T',projects:'PR',people:'U',txns:'TX',deals:'DL',goals:'G',log:'L'}[c]);if(c==='tasks')out.created=TODAY}put(c,id,out)});
 let pendingDel=null;function delItem(c,id){const k=c+id;if(pendingDel!==k){pendingDel=k;toast('اضغط «حذف» مرة أخرى للتأكيد');setTimeout(()=>{if(pendingDel===k)pendingDel=null},4000);return}pendingDel=null;if($('#dlg').open)$('#dlg').close();del(c,id)}
 /* ---------- render ---------- */
-const NAV=[['home','الرئيسية'],['projects','المشاريع'],['tasks','المهام'],['team','الفريق'],['finance','المالية'],['sales','المبيعات'],['goals','الأهداف'],['log','السجل']];
+const NAV0=[['home','الرئيسية'],['projects','المشاريع'],['tasks','المهام'],['team','الفريق'],['finance','المالية'],['sales','المبيعات'],['goals','الأهداف'],['log','السجل'],['users','المستخدمون']];
 let view='home',lastView=null;
 function render(){const h=location.hash.slice(1);const pid=h.startsWith('project-')?h.slice(8):null;view=pid?'project':V[h]?h:'home';
- $('.me').hidden=!user;
+
+ document.body.classList.toggle('ro',mode==='cloud'&&ACCESS==='viewer');document.body.classList.toggle('adm',isAdmin());acctRender();
  if(mode!=='cloud'){$('#nav').innerHTML='';const ae=document.activeElement;if(ae&&ae.closest&&ae.closest('#gform')&&mode!=='loading'&&!gateMsg)return;$('#app').innerHTML=gate();lastView=null;return}
+const NAV=NAV0.filter(x=>x[0]!=='users'||isAdmin());
  $('#nav').innerHTML=NAV.map(([k,l])=>`<a href="#${k}" class="${k===view||(view==='project'&&k==='projects')?'on':''}">${l}</a>`).join('');
- $('#me').innerHTML=people().map(p=>`<option value="${esc(p.id)}"${p.id===UI.me?' selected':''}>${esc(p.name)}</option>`).join('');
  const y=scrollY,ae=document.activeElement,fk=ae&&ae.dataset&&ae.dataset.f;$('#app').innerHTML=pid?projectPage(pid):V[view]();scrollTo(0,y);
  if(fk){const el=document.querySelector(`[data-f="${fk}"]`);if(el){el.focus();if(el.type==='search')el.setSelectionRange(el.value.length,el.value.length)}}
  const key=pid?'p'+pid:view;if(lastView!==key){scrollTo(0,0);lastView=key}}
@@ -304,14 +340,13 @@ function soft(){if(busy()){pendingRender=true;return}render()}
 document.addEventListener('focusout',()=>setTimeout(()=>{if(pendingRender&&!busy()){pendingRender=false;render()}},0));
 $('#dlg').addEventListener('close',()=>setTimeout(()=>{if(pendingRender&&!busy()){pendingRender=false;render()}},0));
 addEventListener('hashchange',render);
-$('#me').addEventListener('change',e=>{UI.me=e.target.value;saveUI();render()});
-$('#logout').addEventListener('click',()=>sb&&sb.auth.signOut());
 document.addEventListener('change',e=>{const el=e.target;
  if(el.dataset.c&&el.dataset.k){put(el.dataset.c,el.dataset.i,{[el.dataset.k]:parse(el.dataset.t,el.value)});return}
  if(el.dataset.set){const k=el.dataset.set;SET[k]=el.type==='number'?(el.value===''?null:Number(el.value)):(el.value||null);putSet();return}
  if(el.dataset.f&&el.tagName==='SELECT'){UI.f[el.dataset.f]=el.value;saveUI();render()}});
 document.addEventListener('input',e=>{if(e.target.dataset.f==='q'){UI.f.q=e.target.value;saveUI();render()}});
 document.addEventListener('click',async e=>{const b=e.target.closest('button,a');if(!b)return;const d=b.dataset;
+ if(d.invite!=null){const txt=`مرحبًا 👋\nأضفتك في CrewV Office، نظام إدارة المهام والمتابعة لفريق Crewv.\n\n1. افتح الرابط: ${location.origin}\n2. اكتب بريدك (نفس البريد اللي أضفته لك) واختر كلمة مرور جديدة، ثم اضغط «إنشاء حساب».\n3. افتح رسالة التأكيد في بريدك، ثم ارجع واضغط «دخول».`;navigator.clipboard.writeText(txt).then(()=>toast('تم نسخ رسالة الدعوة، أرسلها للعضو')).catch(()=>toast('تعذّر النسخ'));return}
  if(d.gate){if(d.gate==='retry')boot();if(d.gate==='out')sb.auth.signOut();if(d.gate==='reset'){const em=$('#gform [name=email]')?.value.trim();if(!em){gateMsg='اكتب بريدك أولًا ثم اضغط «نسيت كلمة المرور».';render();return}const{error}=await sb.auth.resetPasswordForEmail(em,{redirectTo:location.origin});toast(error?AUTHMSG(error.message):'أرسلنا رابط تغيير كلمة المرور إلى بريدك')}return}
  if(d.quick!=null){UI.f=b.tagName==='A'?{q:'',project:'',assignee:'',pri:'',status:'',quick:d.quick}:{...UI.f,quick:d.quick};saveUI();if(b.tagName!=='A')render()}
  if(d.person){UI.f={q:'',project:'',assignee:d.person,pri:'',status:'',quick:'open'};saveUI();location.hash='tasks'}
@@ -329,18 +364,22 @@ document.addEventListener('drop',e=>{const c=e.target.closest('[data-drop],[data
  if(v[0]==='t'&&c.dataset.drop&&D.tasks[id]&&D.tasks[id].status!==c.dataset.drop)put('tasks',id,{status:c.dataset.drop});else if(v[0]==='d'&&c.dataset.dropd&&D.deals[id]&&D.deals[id].stage!==c.dataset.dropd)put('deals',id,{stage:c.dataset.dropd});else render()});
 /* ---------- load + live updates ---------- */
 function apply(r){if(r.collection==='settings'){if(r.id==='main')SET={...SET,...r.data}}else if(D[r.collection])D[r.collection][r.id]=r.data||{}}
+async function loadAccess(){let r=await sb.rpc('my_access');if(r.error&&/my_access|function|PGRST202/i.test(r.error.message+r.error.code)){const m=await sb.rpc('is_member');if(m.error)throw m.error;ACCESS=m.data?'admin':null}else if(r.error)throw r.error;else ACCESS=r.data||null;
+ if(ACCESS==='admin'){const t=await sb.rpc('team_accounts');ACCTS=t.error?null:(t.data||[]);const o=await sb.from('members').select('email');OWNERS=o.error?[]:(o.data||[]).map(x=>x.email)}else{ACCTS=null;OWNERS=[]}}
+let accT;const reAccess=()=>{clearTimeout(accT);accT=setTimeout(async()=>{try{const before=ACCESS;await loadAccess();if(!ACCESS){mode='denied';render();return}if(before!==ACCESS)toast('تم تحديث صلاحيتك: '+LBL.access[ACCESS]);linkMe();soft()}catch(e){}},400)};
+const linkMe=()=>{const mine=L('people').find(p=>(p.email||'').toLowerCase()===(user?.email||'').toLowerCase());UI.me=mine?mine.id:null};
 async function loadAll(){const fresh=Object.fromEntries(COLS.map(c=>[c,{}]));let from=0;const rows=[];
  for(;;){const{data,error}=await sb.from('records').select('collection,id,data').order('collection').order('id').range(from,from+999);if(error)throw error;rows.push(...data);if(data.length<1000)break;from+=1000}
  for(const c of COLS)D[c]=fresh[c];rows.forEach(apply);lastLoad=Date.now()}
 let chan=null;
 function listen(){if(chan)sb.removeChannel(chan);
  chan=sb.channel('crewv-records').on('postgres_changes',{event:'*',schema:'public',table:'records'},p=>{
-  if(p.eventType==='DELETE'){const o=p.old||{};if(D[o.collection])delete D[o.collection][o.id]}else if(p.new)apply(p.new);soft()})
+  const col=(p.new&&p.new.collection)||(p.old&&p.old.collection);if(p.eventType==='DELETE'){const o=p.old||{};if(D[o.collection])delete D[o.collection][o.id]}else if(p.new)apply(p.new);if(col==='people'||p.eventType==='DELETE')reAccess();soft()})
  .subscribe(st=>{if((st==='CHANNEL_ERROR'||st==='TIMED_OUT')&&mode==='cloud')setTimeout(()=>{if(mode==='cloud'){loadAll().then(soft).catch(()=>{});listen()}},5000)})}
 let booting=false;
 async function boot(){if(booting||!user)return;booting=true;mode='loading';gateMsg='';render();
- try{const{data:ok,error}=await sb.rpc('is_member');if(error)throw error;if(!ok){mode='denied';return}
-  if(mode==='recover')return;await loadAll();if(mode==='recover')return;const mine=L('people').find(p=>(p.email||'').toLowerCase()===(user.email||'').toLowerCase());if(mine){UI.me=mine.id;saveUI()}
+ try{await loadAccess();if(!ACCESS){mode='denied';return}
+  if(mode==='recover')return;await loadAll();if(mode==='recover')return;linkMe();
   listen();mode='cloud'}
  catch(x){if(mode!=='recover'){gateMsg=String(x.message||x);mode='error'}}
  finally{booting=false;render()}}
@@ -350,7 +389,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
  sb=window.supabase.createClient(CFG.url,CFG.key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
  sb.auth.onAuthStateChange((ev,s)=>{setTimeout(()=>{
   if(ev==='PASSWORD_RECOVERY'){user=s?.user||user;mode='recover';gateMsg='';render();return}
-  if(ev==='SIGNED_OUT'||!s){user=null;if(chan){sb.removeChannel(chan);chan=null}for(const c of COLS)D[c]={};mode='auth';render();return}
+  if(ev==='SIGNED_OUT'||!s){user=null;ACCESS=null;ACCTS=null;UI.me=null;if(chan){sb.removeChannel(chan);chan=null}for(const c of COLS)D[c]={};mode='auth';render();return}
   if(mode==='recover')return;
   const changed=!user||user.id!==s.user.id;user=s.user;if(changed||mode==='auth')boot()},0)});
 })();

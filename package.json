@@ -1,0 +1,8 @@
+{
+  "name": "crewv-ceo-office",
+  "private": true,
+  "version": "1.0.0",
+  "description": "CrewV company operating system (projects, tasks, team, finance, sales, goals, log) on Supabase + Vercel",
+  "scripts": { "build": "node build.js" },
+  "engines": { "node": ">=18" }
+}

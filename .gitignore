@@ -1,0 +1,7 @@
+public/
+node_modules/
+.env*
+.vercel
+supabase/seed*.sql
+supabase/seed-data.json
+supabase/setup.sql

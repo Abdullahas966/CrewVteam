@@ -6,9 +6,12 @@
 <title>CrewV Office</title>
 <link rel="icon" type="image/png" href="sym.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<script src="config.js"></script>
-<script src="vendor/supabase.js"></script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap"></noscript>
+<script src="config.js" defer></script>
+<script src="vendor/supabase-2.120.0.js" defer></script>
 <style>
 /* VOICE: a capable teammate running the company's operations — short, clear, shows real state.
    IDEA: a lightweight company operating system: projects hold tasks, people carry them, money flows through a ledger.
@@ -81,9 +84,9 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .t-title{font-weight:500;color:var(--ink2)}.t-out{font-size:12.5px;color:var(--mute)}.idc{font-size:12px;color:var(--mute);white-space:nowrap}
 .dep{font-size:12.5px;white-space:nowrap}.dep.ok{color:var(--ok)}.dep.no{color:var(--bad)}
 .kan{display:grid;grid-template-columns:repeat(var(--n,5),minmax(220px,1fr));gap:12px;overflow-x:auto;padding-bottom:8px}
-.col{background:var(--soft);border-radius:16px;padding:10px;min-height:200px}.col.drop{outline:2px dashed var(--ink)}
+.col{background:var(--soft);border-radius:16px;padding:10px;min-height:200px;transition:background-color .15s,box-shadow .15s}.col.drop{background:#e9f0fe;box-shadow:inset 0 0 0 2px var(--suhail)}
 .col h3{display:flex;justify-content:space-between;margin:2px 6px 10px;font-size:14.5px}
-.tc{background:var(--card);border-radius:14px;padding:10px 12px;margin-bottom:8px;cursor:grab;font-size:14px;box-shadow:0 0 0 1px var(--line)}
+.tc{background:var(--card);border-radius:14px;padding:10px 12px;margin-bottom:8px;cursor:grab;font-size:14px;box-shadow:0 0 0 1px var(--line);transition:box-shadow .15s,opacity .15s}.tc:hover{box-shadow:0 0 0 1px #cfd0cb,0 2px 10px rgba(13,14,17,.06)}.tc.dragging{opacity:.45}.tc[draggable=false]{cursor:default}
 .tc .m{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;font-size:12px;color:var(--mute)}
 .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .kpis .card b{display:block;font-size:24px;font-weight:600;line-height:1.25;color:var(--ink2)}.kpis .card span{font-size:13px;color:var(--mute)}
@@ -104,7 +107,25 @@ dialog label{display:grid;gap:4px;font-size:13px;color:var(--mute);font-weight:5
 .gate .link{background:none;padding:0;min-height:0;color:var(--mute);font-size:13px;text-decoration:underline}
 .gate .err{color:var(--bad);font-size:13.5px;margin:0}
 #toast{position:fixed;bottom:16px;inset-inline-start:16px;background:var(--ink2);color:#fff;padding:10px 16px;border-radius:12px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:20}#toast.show{opacity:1}
-@media(prefers-reduced-motion:reduce){#toast{transition:none}}
+:root{--ease-out:cubic-bezier(.23,1,.32,1)}
+button{transition:background-color .15s,color .15s,box-shadow .15s,transform .12s var(--ease-out)}button:active:not(:disabled){transform:scale(.97)}
+.kv,a.card{transition:background-color .15s,box-shadow .15s,transform .12s var(--ease-out)}.kv:active,a.card:active{transform:scale(.985)}
+tbody tr{transition:background-color .12s}tbody tr:hover{background:#fafaf7}
+.is-late input[type=date]{color:var(--bad);font-weight:600}
+dialog[open]{animation:dlg-in .22s var(--ease-out)}dialog[open]::backdrop{animation:fade-in .22s ease-out}
+@keyframes dlg-in{from{opacity:0;transform:translateY(10px) scale(.97)}}@keyframes fade-in{from{opacity:0}}
+.menu:not([hidden]){animation:menu-in .16s var(--ease-out)}html[dir=rtl] .menu{transform-origin:top left}html[dir=ltr] .menu{transform-origin:top right}
+@keyframes menu-in{from{opacity:0;transform:translateY(-4px) scale(.96)}}
+#toast{transform:translateY(8px);transition:opacity .2s ease-out,transform .25s var(--ease-out)}#toast.show{transform:none}
+.view-in{animation:view-in .22s var(--ease-out)}@keyframes view-in{from{opacity:0;transform:translateY(4px)}}
+.sync{display:none;align-items:center;gap:6px;font-size:12.5px;color:var(--mute);padding:0 8px;white-space:nowrap}.sync.on{display:inline-flex;animation:fade-in .2s ease-out}
+.sync i{width:7px;height:7px;border-radius:50%;background:var(--sari)}.sync.saving i{background:var(--suhail);animation:pulse 1s ease-in-out infinite}.sync.off i{background:var(--muzna)}
+@keyframes pulse{50%{opacity:.35}}
+.skel{background:linear-gradient(90deg,var(--soft) 0,#e9eae6 50%,var(--soft) 100%);background-size:200% 100%;animation:shimmer 1.2s linear infinite;border-radius:10px}
+@keyframes shimmer{from{background-position:200% 0}to{background-position:-200% 0}}
+kbd{font:inherit;font-size:11.5px;padding:0 6px;border-radius:6px;box-shadow:0 0 0 1px var(--line);background:var(--card);color:var(--mute)}
+@media(max-width:600px){dialog{width:100%;max-width:100%;margin:auto 0 0;border-radius:22px 22px 0 0;max-height:92vh}dialog[open]{animation:sheet-in .3s var(--ease-out)}@keyframes sheet-in{from{transform:translateY(100%)}}.cell{min-height:44px}.sync span{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 @media(max-width:1000px){.ns{grid-template-columns:repeat(3,minmax(0,1fr))}.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.grid2,.grid3{grid-template-columns:minmax(0,1fr)}.ns,.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.brief .sym{display:none}.brief .top{grid-template-columns:minmax(0,1fr)}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;white-space:normal;color:var(--mute);font-size:12px;padding-top:8px}.stack td:empty{display:none}dialog .f2{grid-template-columns:minmax(0,1fr)}.acct .nm,.acct .role,.brand b{display:none}}
@@ -116,13 +137,13 @@ nav .in{overflow:visible;gap:6px}
 .lang:hover{background:var(--soft)}
 html[dir=ltr] .brand{margin-inline-end:14px}
 @media(max-width:600px){nav .in{padding-inline:12px}.brand{margin-inline-end:6px}.logo img{height:22px}}
-</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+</style></head>
 <body>
-<nav><div class="in"><span class="brand"><span class="logo" aria-label="Crewv"><img alt="Crewv" src="logo.png"></span><b>Office</b></span><div id="nav" class="tabs"></div><div class="ctl"><button type="button" id="langBtn" class="lang" lang="en"></button><span class="acct" hidden><button type="button" id="acctBtn" aria-haspopup="true" aria-expanded="false" aria-controls="acctMenu"></button></span></div></div></nav><div class="menu" id="acctMenu" hidden></div>
+<nav><div class="in"><span class="brand"><span class="logo" aria-label="Crewv"><img alt="Crewv" src="logo.png" width="118" height="26" decoding="async"></span><b>Office</b></span><div id="nav" class="tabs"></div><div class="ctl"><span id="sync" class="sync" role="status" aria-live="polite"></span><button type="button" id="langBtn" class="lang" lang="en"></button><span class="acct" hidden><button type="button" id="acctBtn" aria-haspopup="true" aria-expanded="false" aria-controls="acctMenu"></button></span></div></div></nav><div class="menu" id="acctMenu" hidden></div>
 <main id="app"><div class="band"><div class="wrap"><h1>CrewV Office</h1><p class="mute">…</p></div></div></main>
 <dialog id="dlg"><form id="dform" method="dialog"></form></dialog>
 <div id="toast" role="status" aria-live="polite"></div>
-<template id="sym"><img class="sym" alt="" src="sym.png"></template>
+<template id="sym"><img class="sym" alt="" src="sym.png" width="84" height="83" decoding="async"></template>
 <script>
 {
 /* ---------- language ---------- */
@@ -151,7 +172,7 @@ const F=()=>({
  log:[['type',A('النوع','Type'),'s','ltype'],['title',A('العنوان','Title'),'t',1],['status',A('الحالة','Status'),'s','lstatus'],['level',A('المستوى (للمخاطر)','Level (risks)'),'s','lvl'],['owner',A('المسؤول','Owner'),'t'],['project',A('المشروع','Project'),'project'],['date',A('التاريخ','Date'),'d'],['detail',A('التفاصيل / المعالجة','Details / mitigation'),'t',1],['next',A('الخطوة التالية','Next step'),'t',1]]});
 const OPTIONAL=new Set(['out','note','detail','next','outcome','src']);
 const NOUN=()=>({projects:A('مشروع','project'),tasks:A('مهمة','task'),people:A('عضو فريق','team member'),txns:A('حركة مالية','transaction'),deals:A('فرصة','opportunity'),goals:A('هدف','goal'),log:A('سجل','log entry')});
-const CFG=window.CREWV_CONFIG||{};
+let CFG={};
 let sb=null,user=null,mode='loading',gateMsg='',gateInfo='',lastLoad=0,ACCESS=null,ACCTS=null,OWNERS=[];
 const isAdmin=()=>ACCESS==='admin',canEdit=c=>c==='people'?ACCESS==='admin':ACCESS==='admin'||ACCESS==='member';
 const isOwner=p=>!!(p&&p.email&&OWNERS.includes(String(p.email).toLowerCase()));
@@ -172,21 +193,25 @@ const dshort=s=>{if(!s||!/^\d{4}-\d\d-\d\d$/.test(s))return s?esc(s):'—';const
 const pill=s=>s?`<span class="pill" style="--c:${SC[s]||'var(--s-open)'}">${esc(VL(s))}</span>`:'';
 const L=c=>Object.entries(D[c]).map(([id,v])=>({...v,id}));
 const P=id=>D.people[id],PN=id=>P(id)?.name||id||A('غير معين','Unassigned'),PJ=id=>D.projects[id],PJN=id=>PJ(id)?.name||id||'—';
-const people=()=>L('people').sort((a,b)=>(a.order??99)-(b.order??99)||String(a.name).localeCompare(b.name));
-const projects=()=>L('projects').sort((a,b)=>(a.order??99)-(b.order??99));
+let MEMO={};const memo=(k,f)=>k in MEMO?MEMO[k]:(MEMO[k]=f());
+const people=()=>memo('pp',()=>L('people').sort((a,b)=>(a.order??99)-(b.order??99)||String(a.name).localeCompare(b.name))).slice();
+const projects=()=>memo('pj',()=>L('projects').sort((a,b)=>(a.order??99)-(b.order??99))).slice();
 const initial=s=>esc((String(s||'?').trim()[0]||'?').toUpperCase());
 let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2600)}
 /* ---------- shared storage (Supabase) ---------- */
 const row=(c,id,data)=>({collection:c,id,data,updated_by:user?.email||null});
 const deny=c=>{toast(c==='people'?A('إدارة المستخدمين لمدير النظام فقط','Only admins can manage users'):A('صلاحيتك مشاهدة فقط','You have view-only access'));render()};
-const saved=error=>toast(error?A('تعذّر الحفظ: ','Could not save: ')+error.message:A('تم الحفظ','Saved'));
+let syncT,pending=0,offline=false;function setSync(st){const el=$('#sync');clearTimeout(syncT);if(st==='saving'){el.className='sync on saving';el.innerHTML=`<i></i><span>${A('يحفظ…','Saving…')}</span>`}else if(st==='off'){el.className='sync on off';el.innerHTML=`<i></i><span>${A('غير متصل، يعيد الاتصال…','Offline, reconnecting…')}</span>`}else if(st==='saved'){el.className='sync on';el.innerHTML=`<i></i><span>${A('تم الحفظ','Saved')}</span>`;syncT=setTimeout(()=>{if(!offline)el.className='sync'},1600)}else{el.className=offline?'sync on off':'sync'}}
+const begin=()=>{pending++;setSync('saving')};
+const saved=error=>{pending=Math.max(0,pending-1);if(error){toast(A('تعذّر الحفظ: ','Could not save: ')+error.message);setSync(offline?'off':'')}else if(!pending)setSync('saved')};
 async function put(c,id,patch,replace){if(mode!=='cloud'){toast(A('لحظة، ما زالت البيانات تُحمَّل','One moment, data is still loading'));return}if(!canEdit(c))return deny(c);
- const prev=D[c][id];const cur=replace?{...patch}:{...(prev||{}),...patch};for(const k in cur)if(cur[k]===undefined)delete cur[k];if(c==='tasks')cur.updated=TODAY;D[c][id]=cur;render();
+ const prev=D[c][id];const cur=replace?{...patch}:{...(prev||{}),...patch};for(const k in cur)if(cur[k]===undefined)delete cur[k];if(c==='tasks')cur.updated=TODAY;D[c][id]=cur;render();begin();
  const{error}=await sb.from('records').upsert(row(c,id,cur));if(error){if(prev)D[c][id]=prev;else delete D[c][id];render()}saved(error)}
-async function del(c,id){if(mode!=='cloud')return;if(!canEdit(c))return deny(c);const prev=D[c][id];delete D[c][id];render();const{error}=await sb.from('records').delete().match({collection:c,id});if(error){D[c][id]=prev;render()}toast(error?A('تعذّر الحذف: ','Could not delete: ')+error.message:A('تم الحذف','Deleted'))}
-async function putSet(){if(!canEdit('settings')){loadAll().then(()=>deny('settings'));return}render();const{error}=await sb.from('records').upsert(row('settings','main',SET));saved(error)}
+async function del(c,id){if(mode!=='cloud')return;if(!canEdit(c))return deny(c);const prev=D[c][id];delete D[c][id];render();begin();const{error}=await sb.from('records').delete().match({collection:c,id});if(error){D[c][id]=prev;render()}saved(error);if(!error)toast(A('تم الحذف','Deleted'))}
+async function putSet(){if(!canEdit('settings')){loadAll().then(()=>deny('settings'));return}render();begin();const{error}=await sb.from('records').upsert(row('settings','main',SET));saved(error)}
 const newId=p=>{let id;do{id=p+'-'+Date.now().toString(36).slice(-4).toUpperCase()+Math.random().toString(36).slice(2,4).toUpperCase()}while(Object.values(D).some(c=>c[id]));return id};
-function opts(o){if(o==='person')return[['',A('غير معين','Unassigned')],...people().map(p=>[p.id,p.name])];if(o==='project')return[['',A('بدون مشروع','No project')],...projects().map(p=>[p.id,p.name])];return(OPT[o]||[]).map(x=>[x,lblOf(o,x)])}
+function opts(o){return memo('o:'+o+LANG,()=>opts0(o)).slice()}
+function opts0(o){if(o==='person')return[['',A('غير معين','Unassigned')],...people().map(p=>[p.id,p.name])];if(o==='project')return[['',A('بدون مشروع','No project')],...projects().map(p=>[p.id,p.name])];return(OPT[o]||[]).map(x=>[x,lblOf(o,x)])}
 function cellH(c,r,[k,lab,t,o]){const v=r[k];const a=`data-c="${c}" data-i="${esc(r.id)}" data-k="${k}" data-t="${t}" aria-label="${esc(lab)}"`;
  if(t==='r')return typeof o==='function'?o(r):esc(v??'');
  if(t==='s'||t==='person'||t==='project'){const op=opts(t==='s'?o:t);if(v&&!op.some(x=>x[0]===v))op.unshift([v,VL(v)]);return`<select class="cell" ${a}>${op.map(([x,l])=>`<option value="${esc(x)}"${String(v??'')===x?' selected':''}>${esc(l)}</option>`).join('')}</select>`}
@@ -196,7 +221,7 @@ function cellH(c,r,[k,lab,t,o]){const v=r[k];const a=`data-c="${c}" data-i="${es
  if(t==='e')return`<input class="cell" type="email" dir="ltr" ${a} value="${esc(v??'')}">`;
  return`<input class="cell" ${a} value="${esc(v??'')}">`}
 const parse=(t,v)=>t==='n'?(v===''?null:Number(v)):t==='p'?(v===''?null:Math.max(0,Math.min(100,Number(v)))/100):t==='e'?(v.trim()===''?null:v.trim().toLowerCase()):(v.trim()===''?null:v);
-function T(c,cols,list,extra,empty){return`<div class="tbl scroll"><table class="stack"><thead><tr>${cols.map(x=>`<th>${x[1]}</th>`).join('')}${extra?'<th></th>':''}</tr></thead><tbody>${list.map(r=>`<tr>${cols.map(x=>`<td>${cellH(c,r,x)}</td>`).join('')}${extra?`<td>${extra(r)}</td>`:''}</tr>`).join('')||`<tr><td colspan="${cols.length+1}" class="mute">${empty||A('لا يوجد شيء هنا بعد.','Nothing here yet.')}</td></tr>`}</tbody></table></div>`}
+function T(c,cols,list,extra,empty,rowCls){const lab=cols.map(x=>esc(x[1]));return`<div class="tbl scroll"><table class="stack"><thead><tr>${cols.map(x=>`<th>${x[1]}</th>`).join('')}${extra?'<th></th>':''}</tr></thead><tbody>${list.map(r=>`<tr${rowCls&&rowCls(r)?` class="${rowCls(r)}"`:''}>${cols.map((x,i)=>`<td data-l="${lab[i]}">${cellH(c,r,x)}</td>`).join('')}${extra?`<td data-l="">${extra(r)}</td>`:''}</tr>`).join('')||`<tr><td colspan="${cols.length+1}" class="mute">${empty||A('لا يوجد شيء هنا بعد.','Nothing here yet.')}</td></tr>`}</tbody></table></div>`}
 const editBtn=c=>r=>`<button type="button" data-edit="${c}" data-i="${esc(r.id)}">${A('تعديل','Edit')}</button>`;
 /* ---------- logic ---------- */
 const depIds=t=>String(t.dep||'').split(/[,،]\s*/).map(x=>x.trim()).filter(Boolean);
@@ -224,7 +249,7 @@ const taskLi=t=>`<li><span class="when num ${t.due&&t.due<TODAY&&t.status!=='م�
 function taskTable(list,hide){const cols=[['f','','r',star],['title',A('المهمة','Task'),'r',r=>`<div class="t-title">${esc(r.title)}</div><div class="t-out"><span class="idc">${esc(r.id)}</span>${r.out?' · '+esc(r.out):''}</div>`]];
  if(hide!=='project')cols.push(['project',A('المشروع','Project'),'project']);if(hide!=='assignee')cols.push(['assignee',A('المسؤول','Owner'),'person']);
  cols.push(['priority',A('الأولوية','Priority'),'s','pri'],['status',A('الحالة','Status'),'s','status'],['due',A('الموعد','Due'),'d'],['dep',A('تعتمد على','Depends on'),'r',r=>{if(!r.dep)return'';const ids=depIds(r).filter(d=>D.tasks[d]);if(!ids.length)return`<span class="dep mute">${esc(r.dep)}</span>`;const op=ids.filter(d=>D.tasks[d].status!=='مكتملة');return`<span class="dep ${op.length?'no':'ok'}">${op.length?A('تنتظر ','Waiting on '):'✓ '}${esc(r.dep)}</span>`}]);
- return T('tasks',cols,list,editBtn('tasks'),A('لا مهام هنا. أضف مهمة من الزر بالأعلى.','No tasks here. Add one with the button above.'))}
+ return T('tasks',cols,list,editBtn('tasks'),A('لا مهام هنا. أضف مهمة من الزر بالأعلى.','No tasks here. Add one with the button above.'),r=>r.due&&r.due<TODAY&&r.status!=='مكتملة'?'is-late':'')}
 const byDue=(a,b)=>(a.status==='مكتملة')-(b.status==='مكتملة')||((a.due||'9')<(b.due||'9')?-1:(a.due||'9')>(b.due||'9')?1:0);
 const head=(title,sub,btns)=>`<div class="head"><div><h1>${title}</h1>${sub?`<p class="mute" style="margin:4px 0 0">${sub}</p>`:''}</div>${btns?`<span style="display:flex;gap:8px;flex-wrap:wrap">${btns}</span>`:''}</div>`;
 /* ---------- views ---------- */
@@ -260,13 +285,15 @@ function projectPage(id){const p=PJ(id);if(!p)return`<div class="band"><div clas
  <section class="grid2"><div><div class="head" style="margin-bottom:10px"><h2>${A('المالية','Finance')}</h2><button type="button" data-new="txns" data-project="${esc(id)}">+ ${A('حركة','Transaction')}</button></div>${txTable(tx,true)}</div>
  <div><div class="head" style="margin-bottom:10px"><h2>${A('القرارات والمخاطر','Decisions & risks')}</h2><button type="button" data-new="log" data-project="${esc(id)}">+ ${A('سجل','Entry')}</button></div>${T('log',[['type',A('النوع','Type'),'r',r=>esc(VL(r.type))],['title',A('العنوان','Title'),'r',r=>`<b>${esc(r.title)}</b>${r.detail?`<div class="t-out">${esc(r.detail)}</div>`:''}`],['status',A('الحالة','Status'),'s','lstatus']],lg,editBtn('log'))}</div></section></div></div>`}
 function taskFilter(m){const f=UI.f,q=f.q.trim().toLowerCase();return m.ts.filter(t=>(!q||[t.id,t.title,t.out,t.dep].join(' ').toLowerCase().includes(q))&&(!f.project||t.project===f.project)&&(!f.assignee||t.assignee===f.assignee)&&(!f.pri||t.priority===f.pri)&&(!f.status||t.status===f.status)&&(!f.quick||(f.quick==='open'?t.status!=='مكتملة':f.quick==='mine'?!!UI.me&&t.assignee===UI.me&&t.status!=='مكتملة':f.quick==='focus'?t.focus&&t.status!=='مكتملة':f.quick==='late'?m.late.includes(t):f.quick==='week'?m.week.includes(t):f.quick==='blocked'?m.bl.includes(t):f.quick==='nodate'?!t.due&&t.status!=='مكتملة':true)))}
-V.tasks=()=>{const m=TM(),f=UI.f;const list=taskFilter(m).sort(byDue);
+const filtersOn=()=>{const f=UI.f;return!!(f.q.trim()||f.project||f.assignee||f.pri||f.status||f.quick)};
+V.tasks=()=>{const m=TM(),f=UI.f;const list=taskFilter(m).sort(byDue);const fon=filtersOn();
  const sel=(k,lab,op)=>`<select data-f="${k}" aria-label="${lab}"><option value="">${lab}: ${A('الكل','All')}</option>${op.map(([v,l])=>`<option value="${esc(v)}"${f[k]===v?' selected':''}>${esc(l)}</option>`).join('')}</select>`;
  const quick=[['',A('الكل','All')],['open',A('المفتوحة','Open')],['mine',A('مهامي','Mine')],['focus',A('تركيز ★','Focus ★')],['week',A('هذا الأسبوع','This week')],['late',A('متأخرة','Overdue')],['blocked',A('محجوبة','Blocked')],['nodate',A('بلا موعد','No date')]];
  const body=UI.tv==='board'?`<div class="kan">${OPT.status.map(s=>{const ts=list.filter(t=>t.status===s);return`<div class="col" data-drop="${s}"><h3><span><span class="dot" style="background:${SC[s]}"></span>${esc(VL(s))}</span><span class="mute num">${ts.length}</span></h3>${ts.map(t=>`<div class="tc" draggable="${canEdit('tasks')}" data-drag="${esc(t.id)}"><div class="t-title">${t.focus?'★ ':''}${esc(t.title)}</div><div class="m"><span>${esc(PN(t.assignee))}</span><span>${esc(PJN(t.project))}</span>${t.due?`<span class="${t.due<TODAY&&s!=='مكتملة'?'late':''}">${dshort(t.due)}</span>`:''}</div><div style="display:flex;gap:6px;margin-top:6px">${cellH('tasks',t,['status',A('نقل إلى','Move to'),'s','status'])}<button type="button" data-edit="tasks" data-i="${esc(t.id)}">${A('تعديل','Edit')}</button></div></div>`).join('')}</div>`}).join('')}</div>`:taskTable(list);
+ const none=!list.length&&fon&&m.ts.length?`<div class="card empty" style="margin-top:12px"><h2>${A('لا نتائج بهذه الفلاتر','No tasks match these filters')}</h2><p class="mute">${A('جرّب كلمة أخرى أو امسح الفلاتر.','Try another word or clear the filters.')}</p><button type="button" class="pri" data-clear>${A('مسح الفلاتر','Clear filters')}</button></div>`:'';
  return`<div class="band"><div class="wrap">${head(A('المهام','Tasks'),'',`<button type="button" class="pri" data-new="tasks">+ ${A('مهمة','Task')}</button><button type="button" data-copy>${A('نسخ للإكسل','Copy for Excel')}</button>`)}
- <div class="bar"><input type="search" data-f="q" placeholder="${A('ابحث بالعنوان أو الرقم…','Search by title or ID…')}" value="${esc(f.q)}" aria-label="${A('بحث','Search')}">${sel('project',A('المشروع','Project'),projects().map(p=>[p.id,p.name]))}${sel('assignee',A('المسؤول','Owner'),people().map(p=>[p.id,p.name]))}${sel('pri',A('الأولوية','Priority'),OPT.pri.map(x=>[x,x]))}${sel('status',A('الحالة','Status'),OPT.status.map(x=>[x,VL(x)]))}</div>
- <div class="bar">${quick.filter(([k])=>k!=='mine'||UI.me).map(([k,l])=>`<button type="button" class="chip ${f.quick===k?'on':''}" data-quick="${k}" aria-pressed="${f.quick===k}">${l}</button>`).join('')}<span style="margin-inline-start:auto" class="sm mute num">${fr(list.length,m.ts.length)}</span><button type="button" class="chip ${UI.tv==='table'?'on':''}" data-tv="table" aria-pressed="${UI.tv==='table'}">${A('جدول','Table')}</button><button type="button" class="chip ${UI.tv==='board'?'on':''}" data-tv="board" aria-pressed="${UI.tv==='board'}">${A('لوحة','Board')}</button></div>${body}</div></div>`};
+ <div class="bar"><input type="search" data-f="q" placeholder="${A('ابحث بالعنوان أو الرقم…  ( / )','Search by title or ID…  ( / )')}" value="${esc(f.q)}" aria-label="${A('بحث','Search')}">${sel('project',A('المشروع','Project'),projects().map(p=>[p.id,p.name]))}${sel('assignee',A('المسؤول','Owner'),people().map(p=>[p.id,p.name]))}${sel('pri',A('الأولوية','Priority'),OPT.pri.map(x=>[x,x]))}${sel('status',A('الحالة','Status'),OPT.status.map(x=>[x,VL(x)]))}</div>
+ <div class="bar">${quick.filter(([k])=>k!=='mine'||UI.me).map(([k,l])=>`<button type="button" class="chip ${f.quick===k?'on':''}" data-quick="${k}" aria-pressed="${f.quick===k}">${l}</button>`).join('')}${fon?`<button type="button" class="chip" data-clear>✕ ${A('مسح الفلاتر','Clear filters')}</button>`:''}<span style="margin-inline-start:auto" class="sm mute num">${fr(list.length,m.ts.length)}</span><button type="button" class="chip ${UI.tv==='table'?'on':''}" data-tv="table" aria-pressed="${UI.tv==='table'}">${A('جدول','Table')}</button><button type="button" class="chip ${UI.tv==='board'?'on':''}" data-tv="board" aria-pressed="${UI.tv==='board'}">${A('لوحة','Board')}</button></div>${none||body}</div></div>`};
 V.team=()=>{const m=TM();return`<div class="band"><div class="wrap">${head(A('الفريق','Team'),A('من يحمل ماذا. اضغط «عرض مهامه» لرؤية مهام أي عضو. الدخول للنظام والصلاحيات تُدار من صفحة «المستخدمون».','Who carries what. Use "View tasks" to see anyone\'s tasks. Sign-in and roles are managed in Users.'),`<button type="button" class="pri" data-new="people">+ ${A('عضو فريق','Team member')}</button>`)}
  <div class="grid3">${people().map(p=>{const ts=m.ts.filter(t=>t.assignee===p.id),op=ts.filter(t=>t.status!=='مكتملة');const lead=projects().filter(x=>x.lead===p.id);return`<div class="card"><div style="display:flex;gap:12px;align-items:center"><span class="av">${initial(p.name)}</span><div class="grow"><h3>${esc(p.name)}</h3><span class="sm mute">${esc(p.role||'')}${p.capacity!=null?` · ${A('تفرغ','Capacity')} ${pct(p.capacity)}`:''}</span></div><button type="button" data-edit="people" data-i="${esc(p.id)}">${A('تعديل','Edit')}</button></div>
  <div style="margin:14px 0 8px">${sbar(ts)}</div><p class="sm" style="margin:0">${A(`${op.length} مفتوحة · ${op.filter(t=>t.due&&t.due<TODAY).length} متأخرة · ${op.filter(t=>t.due&&t.due<=W7).length} هذا الأسبوع`,`${op.length} open · ${op.filter(t=>t.due&&t.due<TODAY).length} overdue · ${op.filter(t=>t.due&&t.due<=W7).length} this week`)}</p>${lead.length?`<p class="sm mute" style="margin:4px 0 0">${A('يقود','Leads')}: ${esc(lead.map(x=>x.name).join(A('، ',', ')))}</p>`:''}${p.note?`<p class="sm mute" style="margin:4px 0 0">${esc(p.note)}</p>`:''}<p class="sm" style="margin:6px 0 0">${roleTag(accessOf(p))}</p><button type="button" class="chip" style="margin-top:10px" data-person="${esc(p.id)}">${A('عرض مهامه','View tasks')}</button></div>`}).join('')}</div>
@@ -324,7 +351,7 @@ function gate(){const box=(h,b)=>`<div class="band"><div class="gate"><div class
  const err=gateMsg?`<p class="err" role="alert">${esc(gateMsg)}</p>`:'';const info=gateInfo?`<div class="note" role="status">${esc(gateInfo)}</div>`:'';
  const retry=`<div class="acts" style="margin-top:12px"><button type="button" class="pri" data-gate="retry">${A('إعادة المحاولة','Try again')}</button><button type="button" data-gate="out">${A('تسجيل الخروج','Sign out')}</button></div>`;
  if(mode==='config')return box(A('الربط بقاعدة البيانات غير مكتمل','Database connection not set up'),`<p class="mute">${A('لم تُضبط متغيرات Supabase في إعدادات النشر (SUPABASE_URL و SUPABASE_PUBLISHABLE_KEY). أضفها في Vercel ثم أعد النشر.','The Supabase variables (SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY) are missing. Add them in Vercel and redeploy.')}</p>`);
- if(mode==='loading')return box('CrewV Office',`<p class="mute">${A('جارٍ تحميل بيانات الشركة…','Loading company data…')}</p>`);
+ if(mode==='loading')return`<div class="band" aria-busy="true"><div class="wrap"><span class="sr" style="position:absolute;clip:rect(0 0 0 0)">${A('جارٍ تحميل بيانات الشركة…','Loading company data…')}</span><div class="brief"><div class="skel" style="height:14px;width:30%"></div><div class="skel" style="height:34px;width:55%;margin-top:14px"></div><div class="ns">${'<div class="skel" style="height:78px;border-radius:14px"></div>'.repeat(6)}</div></div><section class="grid2"><div class="card">${'<div class="skel" style="height:18px;margin:14px 0"></div>'.repeat(5)}</div><div class="card">${'<div class="skel" style="height:18px;margin:14px 0"></div>'.repeat(5)}</div></section></div></div>`;
  if(mode==='error')return box(A('تعذّر تحميل البيانات','Could not load data'),`<p class="mute">${A('تحقق من الاتصال ثم أعد المحاولة.','Check your connection and try again.')}</p>${err}${retry}`);
  if(mode==='denied')return box(A('حسابك غير مضاف للفريق بعد','Your account is not on the team yet'),`<p class="mute">${A('دخلت بالبريد','You signed in as')} <bdi dir="ltr">${esc(user?.email||'')}</bdi>${A('، لكنه غير مضاف للنظام أو صلاحيته «بدون دخول». اطلب من مدير النظام إضافتك من صفحة «المستخدمون»، ثم أعد المحاولة.',', but this email has not been added or has no access. Ask an admin to add you in Users, then try again.')}</p>${retry}`);
  if(mode==='recover')return box(A('اختر كلمة مرور جديدة','Choose a new password'),`<form id="gform" data-kind="recover"><label>${A('كلمة المرور الجديدة','New password')}<input name="password" type="password" minlength="8" autocomplete="new-password" required></label>${err}<div class="acts"><button class="pri" value="set">${A('حفظ كلمة المرور','Save password')}</button></div></form>`);
@@ -355,7 +382,7 @@ let pendingDel=null;function delItem(c,id){const k=c+id;if(pendingDel!==k){pendi
 /* ---------- render ---------- */
 const NAV0=()=>[['home',A('الرئيسية','Home')],['projects',A('المشاريع','Projects')],['tasks',A('المهام','Tasks')],['team',A('الفريق','Team')],['finance',A('المالية','Finance')],['sales',A('المبيعات','Sales')],['goals',A('الأهداف','Goals')],['log',A('السجل','Log')],['users',A('المستخدمون','Users')]];
 let view='home',lastView=null;
-function render(){tick();const h=location.hash.slice(1);const pid=h.startsWith('project-')?decodeURIComponent(h.slice(8)):null;view=pid?'project':V[h]?h:'home';
+function render(){tick();MEMO={};const h=location.hash.slice(1);const pid=h.startsWith('project-')?decodeURIComponent(h.slice(8)):null;view=pid?'project':V[h]?h:'home';
  document.body.classList.toggle('ro',mode==='cloud'&&ACCESS==='viewer');document.body.classList.toggle('adm',isAdmin());acctRender();
  if(mode!=='cloud'){$('#nav').innerHTML='';const ae=document.activeElement;if(ae&&ae.closest&&ae.closest('#gform')&&mode==='auth'&&!gateMsg&&!gateInfo)return;$('#app').innerHTML=gate();lastView=null;document.title='CrewV Office';return}
  const NAV=NAV0().filter(x=>x[0]!=='users'||isAdmin());
@@ -363,22 +390,25 @@ function render(){tick();const h=location.hash.slice(1);const pid=h.startsWith('
  const cur=NAV.find(x=>x[0]===(view==='project'?'projects':view));document.title=(cur&&view!=='home'?cur[1]+' · ':'')+'CrewV Office';
  const y=scrollY,ae=document.activeElement,fk=ae&&ae.dataset&&ae.dataset.f;$('#app').innerHTML=pid?projectPage(pid):V[view]();scrollTo(0,y);
  if(fk){const el=document.querySelector(`[data-f="${fk}"]`);if(el){el.focus();if(el.type==='search')el.setSelectionRange(el.value.length,el.value.length)}}
- const key=pid?'p'+pid:view;if(lastView!==key){scrollTo(0,0);lastView=key;$('#nav .on')?.scrollIntoView({block:'nearest',inline:'nearest'})}}
+ const key=pid?'p'+pid:view;if(lastView!==key){if(lastView)$('#app').firstElementChild?.classList.add('view-in');scrollTo(0,0);lastView=key;$('#nav .on')?.scrollIntoView({block:'nearest',inline:'nearest'})}}
 /* a teammate's change arrives while you are typing: wait until you leave the field */
 let pendingRender=false;
 const busy=()=>{const a=document.activeElement;return $('#dlg').open||!!(a&&a.matches&&a.matches('input.cell,[data-set],input[data-f]'))};
 function soft(){if(busy()){pendingRender=true;return}render()}
 document.addEventListener('focusout',()=>setTimeout(()=>{if(pendingRender&&!busy()){pendingRender=false;render()}},0));
+$('#dlg').addEventListener('click',e=>{if(e.target===e.currentTarget)e.currentTarget.close()});
 $('#dlg').addEventListener('close',()=>setTimeout(()=>{if(pendingRender&&!busy()){pendingRender=false;render()}},0));
 addEventListener('hashchange',()=>{menuOpen(false);render()});
 document.addEventListener('change',e=>{const el=e.target;
  if(el.dataset.c&&el.dataset.k){const v=parse(el.dataset.t,el.value);if(el.dataset.c==='people'&&el.dataset.k==='email'&&v){const dup=L('people').find(p=>p.id!==el.dataset.i&&(p.email||'').toLowerCase()===v);if(dup){toast(A('هذا البريد مستخدم لعضو آخر: ','This email is already used by: ')+dup.name);render();return}}put(el.dataset.c,el.dataset.i,{[el.dataset.k]:v});return}
  if(el.dataset.set){const k=el.dataset.set;SET[k]=el.type==='number'?(el.value===''?null:Number(el.value)):(el.value.trim()||null);putSet();return}
  if(el.dataset.f&&el.tagName==='SELECT'){UI.f[el.dataset.f]=el.value;saveUI();render()}});
-document.addEventListener('input',e=>{if(e.target.dataset.f==='q'){UI.f.q=e.target.value;saveUI();render()}});
+let qT;document.addEventListener('input',e=>{if(e.target.dataset.f==='q'){UI.f.q=e.target.value;clearTimeout(qT);qT=setTimeout(()=>{saveUI();render()},90)}});
+document.addEventListener('keydown',e=>{if(e.key==='/'&&mode==='cloud'&&!$('#dlg').open&&!e.target.closest('input,select,textarea')){const q=$('[data-f=q]');e.preventDefault();if(q)q.focus();else{location.hash='tasks';setTimeout(()=>$('[data-f=q]')?.focus(),0)}}});
 document.addEventListener('click',async e=>{const b=e.target.closest('button,a');if(!b||b.closest('#acctMenu'))return;const d=b.dataset;
  if(d.invite!=null){const txt=A(`مرحبًا 👋\nأضفتك في CrewV Office، نظام إدارة المهام والمتابعة لفريق Crewv.\n\n1. افتح الرابط: ${location.origin}\n2. اكتب بريدك (نفس البريد اللي أضفته لك) واختر كلمة مرور جديدة، ثم اضغط «إنشاء حساب».\n3. افتح رسالة التأكيد في بريدك، ثم ارجع واضغط «دخول».`,`Hi 👋\nI've added you to CrewV Office, the task and follow-up system for the Crewv team.\n\n1. Open: ${location.origin}\n2. Enter your email (the one I added) and choose a new password, then press "Create account".\n3. Open the confirmation email, then come back and press "Sign in".`);navigator.clipboard.writeText(txt).then(()=>toast(A('تم نسخ رسالة الدعوة، أرسلها للعضو','Invite message copied, send it to your teammate'))).catch(()=>toast(A('تعذّر النسخ','Could not copy')));return}
  if(d.gate){if(d.gate==='retry')boot();if(d.gate==='out')sb.auth.signOut();if(d.gate==='reset'){const em=$('#gform [name=email]')?.value.trim();if(!em){gateMsg=A('اكتب بريدك أولًا ثم اضغط «نسيت كلمة المرور».','Enter your email first, then press "Forgot password?".');render();return}const{error}=await sb.auth.resetPasswordForEmail(em,{redirectTo:location.origin});if(error){gateMsg=AUTHMSG(error.message)}else{gateMsg='';gateInfo=A('أرسلنا رابط تغيير كلمة المرور إلى بريدك.','We sent a password reset link to your email.')}render()}return}
+ if(d.clear!=null){UI.f={q:'',project:'',assignee:'',pri:'',status:'',quick:''};saveUI();render();return}
  if(d.quick!=null){UI.f=b.tagName==='A'?{q:'',project:'',assignee:'',pri:'',status:'',quick:d.quick}:{...UI.f,quick:d.quick};saveUI();if(b.tagName!=='A')render()}
  if(d.person){UI.f={q:'',project:'',assignee:d.person,pri:'',status:'',quick:'open'};saveUI();location.hash='tasks'}
  if(d.tv){UI.tv=d.tv;saveUI();render()}
@@ -388,7 +418,8 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button,a')
  if(d.del){e.preventDefault();delItem(d.del,d.i)}
  if(d.star){const t=D.tasks[d.star];if(!t)return;if(!t.focus&&L('tasks').filter(x=>x.focus&&x.status!=='مكتملة').length>=7){toast(A('التركيز 7 مهام كحد أقصى','Focus is limited to 7 tasks'));return}put('tasks',d.star,{focus:!t.focus})}
  if(d.copy!=null){const ls=taskFilter(TM()).sort(byDue);const hd=['ID',A('المشروع','Project'),A('المهمة','Task'),A('المسؤول','Owner'),A('الأولوية','Priority'),A('الحالة','Status'),A('الموعد','Due'),A('تعتمد على','Depends on'),A('المخرج','Output'),A('آخر تحديث','Updated')];navigator.clipboard.writeText([hd,...ls.map(t=>[t.id,PJN(t.project),t.title,PN(t.assignee),t.priority,VL(t.status),t.due,t.dep,t.out,t.updated].map(v=>String(v??'').replace(/[\t\n]/g,' ')))].map(r=>r.join('\t')).join('\n')).then(()=>toast(A('تم النسخ، الصقه في الإكسل','Copied, paste it into Excel'))).catch(()=>toast(A('تعذّر النسخ','Could not copy')))}});
-document.addEventListener('dragstart',e=>{const c=e.target.closest('[data-drag],[data-dragd]');if(!c)return;if(!canEdit('tasks')){e.preventDefault();return}e.dataTransfer.setData('text/plain',(c.dataset.drag?'t:':'d:')+(c.dataset.drag||c.dataset.dragd))});
+document.addEventListener('dragstart',e=>{const c=e.target.closest('[data-drag],[data-dragd]');if(!c)return;if(!canEdit('tasks')){e.preventDefault();return}e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',(c.dataset.drag?'t:':'d:')+(c.dataset.drag||c.dataset.dragd));requestAnimationFrame(()=>c.classList.add('dragging'))});
+document.addEventListener('dragend',e=>{e.target.closest?.('.tc')?.classList.remove('dragging')});
 document.addEventListener('dragover',e=>{const c=e.target.closest('[data-drop],[data-dropd]');if(c){e.preventDefault();c.classList.add('drop')}});
 document.addEventListener('dragleave',e=>{const c=e.target.closest('[data-drop],[data-dropd]');if(c&&!c.contains(e.relatedTarget))c.classList.remove('drop')});
 document.addEventListener('drop',e=>{const c=e.target.closest('[data-drop],[data-dropd]');if(!c)return;e.preventDefault();c.classList.remove('drop');const v=e.dataTransfer.getData('text/plain');const id=v.slice(2);
@@ -396,7 +427,7 @@ document.addEventListener('drop',e=>{const c=e.target.closest('[data-drop],[data
 /* ---------- load + live updates ---------- */
 function apply(r){if(r.collection==='settings'){if(r.id==='main')SET={...SET,...r.data}}else if(D[r.collection])D[r.collection][r.id]=r.data||{}}
 async function loadAccess(){let r=await sb.rpc('my_access');if(r.error&&/my_access|function|PGRST202/i.test((r.error.message||'')+(r.error.code||''))){const m=await sb.rpc('is_member');if(m.error)throw m.error;ACCESS=m.data?'admin':null}else if(r.error)throw r.error;else ACCESS=r.data||null;
- if(ACCESS==='admin'){const t=await sb.rpc('team_accounts');ACCTS=t.error?null:(t.data||[]);const o=await sb.from('members').select('email');OWNERS=o.error?[]:(o.data||[]).map(x=>x.email)}else{ACCTS=null;OWNERS=[]}}
+ if(ACCESS==='admin'){const[t,o]=await Promise.all([sb.rpc('team_accounts'),sb.from('members').select('email')]);ACCTS=t.error?null:(t.data||[]);OWNERS=o.error?[]:(o.data||[]).map(x=>x.email)}else{ACCTS=null;OWNERS=[]}}
 let accT;const reAccess=()=>{clearTimeout(accT);accT=setTimeout(async()=>{try{const before=ACCESS;await loadAccess();if(!ACCESS){mode='denied';render();return}if(before!==ACCESS)toast(A('تم تحديث صلاحيتك: ','Your role changed: ')+lblOf('access',ACCESS));linkMe();soft()}catch(e){}},400)};
 const linkMe=()=>{const mine=L('people').find(p=>(p.email||'').toLowerCase()===(user?.email||'').toLowerCase());UI.me=mine?mine.id:null};
 async function loadAll(){const fresh=Object.fromEntries(COLS.map(c=>[c,{}]));let from=0;const rows=[];
@@ -406,17 +437,17 @@ let chan=null;
 function listen(){if(chan)sb.removeChannel(chan);
  chan=sb.channel('crewv-records').on('postgres_changes',{event:'*',schema:'public',table:'records'},p=>{
   const col=(p.new&&p.new.collection)||(p.old&&p.old.collection);if(p.eventType==='DELETE'){const o=p.old||{};if(D[o.collection])delete D[o.collection][o.id]}else if(p.new)apply(p.new);if(col==='people'||p.eventType==='DELETE')reAccess();soft()})
- .subscribe(st=>{if((st==='CHANNEL_ERROR'||st==='TIMED_OUT')&&mode==='cloud')setTimeout(()=>{if(mode==='cloud'){loadAll().then(soft).catch(()=>{});listen()}},5000)})}
+ .subscribe(st=>{if(st==='SUBSCRIBED'){if(offline){offline=false;setSync('');loadAll().then(soft).catch(()=>{})}}if(st==='CHANNEL_ERROR'||st==='TIMED_OUT'||st==='CLOSED'){if(mode==='cloud'){offline=true;setSync('off')}}if((st==='CHANNEL_ERROR'||st==='TIMED_OUT')&&mode==='cloud')setTimeout(()=>{if(mode==='cloud'){loadAll().then(soft).catch(()=>{});listen()}},5000)})}
 let booting=false;
 async function boot(){if(booting||!user)return;booting=true;mode='loading';gateMsg='';gateInfo='';render();
- try{await loadAccess();if(!ACCESS){mode='denied';return}
-  if(mode==='recover')return;await loadAll();if(mode==='recover')return;linkMe();
+ try{await Promise.all([loadAccess(),loadAll()]);if(!ACCESS){for(const c of COLS)D[c]={};mode='denied';return}
+  if(mode==='recover')return;linkMe();
   listen();mode='cloud'}
  catch(x){if(mode!=='recover'){gateMsg=String(x.message||x);mode='error'}}
  finally{booting=false;render()}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&mode==='cloud'&&Date.now()-lastLoad>60000)Promise.all([loadAll(),loadAccess()]).then(()=>{if(!ACCESS){mode='denied';render()}else{linkMe();soft()}}).catch(()=>{})});
-applyLang();
-(async()=>{
+applyLang();render();
+const start=async()=>{CFG=window.CREWV_CONFIG||{};
  if(!window.supabase||!CFG.url||!CFG.key){mode='config';render();return}
  sb=window.supabase.createClient(CFG.url,CFG.key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
  sb.auth.onAuthStateChange((ev,s)=>{setTimeout(()=>{
@@ -426,7 +457,9 @@ applyLang();
   const changed=!user||user.id!==s.user.id;user=s.user;
   if(changed){const ml=user.user_metadata?.lang;if(ml==='en'||ml==='ar'){if(ml!==LANG){LANG=ml;try{localStorage.setItem('crewv-lang',LANG)}catch(e){}applyLang()}}else if(LANG!=='ar')sb.auth.updateUser({data:{lang:LANG}}).catch(()=>{})}
   if(changed||mode==='auth')boot()},0)});
-})();
+};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
+addEventListener('online',()=>{if(mode==='cloud'){loadAll().then(soft).catch(()=>{});listen()}});addEventListener('offline',()=>{if(mode==='cloud'){offline=true;setSync('off')}});
 }
 </script>
 </body>

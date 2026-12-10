@@ -9,6 +9,6 @@ const key = pick('SUPABASE_PUBLISHABLE_KEY', 'NEXT_PUBLIC_SUPABASE_PUBLISHABLE_K
 const out = path.join(__dirname, 'public');
 fs.rmSync(out, { recursive: true, force: true });
 fs.mkdirSync(path.join(out, 'vendor'), { recursive: true });
-for (const f of ['index.html', 'logo.png', 'sym.png', 'vendor/supabase.js']) fs.copyFileSync(path.join(__dirname, f), path.join(out, f));
+for (const f of ['index.html', 'logo.png', 'sym.png', 'vendor/supabase-2.120.0.js']) fs.copyFileSync(path.join(__dirname, f), path.join(out, f));
 fs.writeFileSync(path.join(out, 'config.js'), `window.CREWV_CONFIG=${JSON.stringify({ url: url.trim(), key: key.trim() })};\n`);
 console.log(url && key ? 'config.js written for ' + url : 'WARNING: Supabase URL/key env vars are missing; the site will show a setup message.');

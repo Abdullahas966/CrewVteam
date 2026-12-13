@@ -85,5 +85,3 @@ dialog.wide{width:min(980px,96vw)}
   .health b{font-size:32px}
 }
 @media(min-width:601px){.cal-list .list{columns:2;column-gap:24px}.cal-list .list li{break-inside:avoid}}
-/* two more main sections: keep every tab visible on laptop widths */
-@media(min-width:601px) and (max-width:1500px){#nav a{padding-inline:9px;font-size:14px}.brand b,.acct .nm,.acct .role{display:none}}

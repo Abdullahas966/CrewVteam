@@ -5,3 +5,7 @@ node_modules/
 supabase/seed*.sql
 supabase/seed-data.json
 supabase/setup.sql
+
+# company data seed stays private (run it from the SQL editor, never commit it)
+supabase/ci-002*.sql
+*company-data*.sql

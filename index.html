@@ -21,7 +21,7 @@
    IDEA: a lightweight company operating system: projects hold tasks, people carry them, money flows through a ledger.
    PICTURE: the home panel anchored by the Crewv symbol with live company figures and the five-colour crew stripe.
    COLOUR and TYPE: light only. Crewv paper #F8F8F6, white cards, soft gray #F1F2F0, ink softened to #23262d; crew accents only as signals. IBM Plex Sans Arabic.
-   LAYOUT: logo + module tabs; each module = title row with its main action, figures, then its register (table/board). Stacks below 600px. */
+   LAYOUT: grouped sidebar on desktop (≥1024px); top bar + bottom tab bar + "More" sheet below it; ⌘K palette reaches any section, project, task or record. Each module = title row with its main action, figures, then its register (table/board). Stacks below 600px. */
 :root{color-scheme:light;--bg:#F6F6F3;--card:#fff;--soft:#F1F2F0;--ink:#23262d;--ink2:#0D0E11;--mute:#5f646d;--line:#e8e8e4;--shadow:0 1px 2px rgba(13,14,17,.04),0 4px 16px rgba(13,14,17,.04);
 --sari:#11CFA2;--rakan:#7145FF;--suhail:#1974F8;--muzna:#F28A35;--dana:#FF6B45;--ok:#087a5f;--bad:#d4441f;--focus:#1974F8;
 --s-done:#11CFA2;--s-prog:#1974F8;--s-wait:#F28A35;--s-hold:#FF6B45;--s-open:#a3a7ae}
@@ -33,12 +33,8 @@ body{margin:0;-webkit-tap-highlight-color:transparent;background:var(--bg);color
 h1,h2,h3{line-height:1.3;text-wrap:balance;margin:0;font-weight:600;color:var(--ink2)}
 h1{font-size:clamp(24px,2.8vw,32px)}h2{font-size:17px}h3{font-size:15.5px}
 .mute{color:var(--mute)}.sm{font-size:13.5px}
-nav{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-nav .in{display:flex;gap:2px;align-items:center;max-width:1240px;margin:0 auto;padding:8px max(4vw,16px);overflow-x:auto;scrollbar-width:none}
-nav a{flex:none;padding:9px 13px;border-radius:10px;color:var(--mute);text-decoration:none;font-weight:500;font-size:14.5px;min-height:44px;display:flex;align-items:center}
-nav a.on{background:var(--soft);color:var(--ink2);font-weight:600}
 .logo{flex:none;height:26px;margin-inline-end:14px;direction:ltr}.logo img{height:26px;display:block}
-.brand{flex:none;display:flex;align-items:center;gap:8px;margin-inline-end:14px;direction:ltr}.brand .logo{margin:0}.brand b{font-weight:500;font-size:15px;color:var(--mute);letter-spacing:.02em}
+.brand{flex:none;display:flex;align-items:center;gap:8px;margin-inline-end:14px;direction:ltr;color:inherit;text-decoration:none;border-radius:8px}.brand .logo{margin:0}.brand b{font-weight:500;font-size:15px;color:var(--mute);letter-spacing:.02em}
 .acct{margin-inline-start:auto;flex:none;position:relative;padding-inline-start:12px}.acct[hidden]{display:none}
 .acct>button{display:flex;align-items:center;gap:8px;background:transparent;padding:4px 8px;min-height:44px}@media(hover:hover) and (pointer:fine){.acct>button:hover{background:var(--soft)}}
 .acct .av{width:32px;height:32px;font-size:14px}.acct .nm{font-size:14px;max-width:12em;overflow:hidden;text-overflow:ellipsis}
@@ -190,18 +186,111 @@ body.ro .ttl,body.ro .notes{pointer-events:none;border-color:transparent}
 @media(max-width:760px){.grid2,.grid3{grid-template-columns:minmax(0,1fr)}.ns,.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.brief .sym{display:none}.brief .top{grid-template-columns:minmax(0,1fr)}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;white-space:normal;color:var(--mute);font-size:12px;padding-top:8px}.stack td:empty{display:none}dialog .f2{grid-template-columns:minmax(0,1fr)}.acct .nm,.acct .role,.brand b{display:none}}
 .acct{margin-inline-start:0;padding-inline-start:0}
-nav .in{overflow:visible;gap:6px}
-.tabs{flex:1;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;min-width:0}.tabs::-webkit-scrollbar{display:none}
-.ctl{flex:none;display:flex;align-items:center;gap:4px;margin-inline-start:auto}
+.ctl{flex:none;display:flex;align-items:center;gap:4px}
 .lang{min-height:36px;padding:4px 12px;border-radius:99px;background:var(--card);box-shadow:0 0 0 1px var(--line);font-size:13px;font-weight:600}
 @media(hover:hover) and (pointer:fine){.lang:hover{background:var(--soft)}}
 html[dir=ltr] .brand{margin-inline-end:14px}
-@media(max-width:600px){nav .in{padding-inline:12px}.brand{margin-inline-end:6px}.logo img{height:22px}}
+/* NAVIGATION. Twelve sections no longer fit one row, so they are grouped by what the CEO is doing:
+   personal (My day, Home) · Execution · Business · Company. Desktop: a quiet grouped sidebar. Phone and tablet: top bar,
+   bottom tab bar with the four most-used places + "More" (the same groups, as a sheet). ⌘K / Ctrl K jumps anywhere. */
+:root{--sw:248px;--tb:58px}
+.side{position:sticky;top:0;z-index:15;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.sh{display:flex;align-items:center;gap:6px;max-width:1240px;margin:0 auto;padding:8px max(4vw,16px);min-height:61px}
+.sh .ctl{margin-inline-start:auto}
+.cmdb{display:none}
+body.app .cmdb{display:flex;align-items:center;gap:8px;margin-inline-start:auto;width:44px;height:44px;padding:0;justify-content:center;border-radius:12px;background:transparent;color:var(--ink);font-size:13.5px;font-weight:500}
+body.app .sh .ctl{margin-inline-start:0}
+.cmdb svg{width:20px;height:20px;flex:none}.cmdb .t,.cmdb kbd{display:none}
+@media(hover:hover) and (pointer:fine){body.app .cmdb:hover{background:var(--soft)}}
+.groups{display:none}
+.ni{flex:none;width:18px;height:18px}
+.groups .grp{display:grid;gap:1px}
+.groups .gl{margin:0;padding:16px 10px 4px;font-size:12px;font-weight:600;color:var(--mute);letter-spacing:.01em}
+.groups a{display:flex;align-items:center;gap:10px;padding:7px 10px;min-height:40px;border-radius:10px;color:var(--ink);text-decoration:none;font-size:14.5px;font-weight:500;line-height:1.35;transition:background-color .12s}
+.groups a .ni{color:#7d828a;transition:color .12s}
+.groups a.on{background:#EBECE8;color:var(--ink2);font-weight:600}.groups a.on .ni{color:var(--ink2)}
+@media(hover:hover) and (pointer:fine){.groups a:not(.on):hover{background:rgba(13,14,17,.045)}}
+.groups a:active{background:#e4e5e1}
+.groups .badge{margin-inline-start:auto}
+.groups .cnt{margin-inline-start:auto;font-size:12px;font-weight:500;color:var(--bad);font-variant-numeric:tabular-nums}
+.tabbar{display:none}
+.eyb{display:none}
+body.navopen .sync{opacity:0;pointer-events:none}
+.navback{position:fixed;inset:0;z-index:16;background:rgba(13,14,17,.24);animation:fade-in .2s ease-out}.navback[hidden]{display:none}
+/* phone + tablet */
+@media(max-width:1023.98px){
+ body.app{padding-bottom:calc(var(--tb) + env(safe-area-inset-bottom))}
+ body.app .tabbar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;inset-inline:0;bottom:0;z-index:18;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+ .tabbar a,.tabbar button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:var(--tb);padding:6px 2px;border-radius:0;background:none;color:#6b7078;text-decoration:none;font-size:11px;font-weight:500;line-height:1.2;box-shadow:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+ .tabbar .ni{width:23px;height:23px}
+ .tabbar .l{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .tabbar .on{color:var(--ink2);font-weight:600}
+ .tabbar .on .ni{stroke-width:2.1}
+ .tabbar a:active .ni,.tabbar button:active .ni{transform:scale(.9)}.tabbar .ni{transition:transform .16s var(--ease-out)}
+ .tabbar .badge{position:absolute;top:5px;inset-inline-start:calc(50% + 5px);margin:0}
+ .tabbar .dot{position:absolute;top:9px;inset-inline-start:calc(50% + 8px);width:8px;height:8px;border-radius:50%;background:var(--bad);box-shadow:0 0 0 2px #fff}
+ body.app.navopen .side{z-index:17;backdrop-filter:none;-webkit-backdrop-filter:none;background:#fff}
+ body.app.navopen .side::after{content:"";position:absolute;inset:0;background:rgba(13,14,17,.24);animation:fade-in .2s ease-out}
+ body.app.navopen .groups{display:block;position:fixed;inset-inline:0;bottom:calc(var(--tb) + env(safe-area-inset-bottom));z-index:17;max-height:calc(100dvh - var(--tb) - 90px);overflow-y:auto;overscroll-behavior:contain;background:var(--card);border-radius:22px 22px 0 0;box-shadow:0 -12px 40px rgba(13,14,17,.14);padding:6px 14px 14px;animation:sheet-in .3s var(--ease-out)}
+ body.app.navopen .groups::before{content:"";display:block;width:36px;height:4px;border-radius:2px;background:#d9dad6;margin:4px auto 2px}
+ body.app.navopen .groups .grp{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+ body.app.navopen .groups .gl{grid-column:1/-1;padding:12px 6px 2px}
+ body.app.navopen .groups a{min-height:52px;background:var(--soft);border-radius:14px;padding:8px 12px;font-size:14px}
+ body.app.navopen .groups a.on{background:var(--ink2);color:#fff}body.app.navopen .groups a.on .ni{color:#fff}
+ .eyb{display:block;margin:0 0 2px;font-size:12.5px;font-weight:600;color:var(--mute);line-height:1.4}
+ body.app #toast{bottom:calc(var(--tb) + 12px + env(safe-area-inset-bottom))}
+ body.app .sync{bottom:calc(var(--tb) + 12px + env(safe-area-inset-bottom))}
+}
+@media(max-width:600px){.sh{padding-inline:12px;min-height:56px}.brand{margin-inline-end:6px}.logo img{height:22px}}
+/* desktop: grouped sidebar */
+@media(min-width:1024px){
+ body.app{padding-inline-start:var(--sw)}
+ body.app .side{position:fixed;top:0;bottom:0;inset-inline-start:0;width:var(--sw);display:flex;flex-direction:column;background:#FAFAF8;backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom:0;border-inline-end:1px solid var(--line)}
+ body.app .sh{display:contents}
+ body.app .brand{margin:0;padding:20px 20px 14px}
+ body.app .cmdb{order:1;margin:0 12px 6px;width:auto;height:40px;justify-content:flex-start;padding:0 10px;background:var(--card);box-shadow:0 0 0 1px var(--line);color:var(--mute);border-radius:11px}
+ body.app .cmdb .t{display:inline}
+ body.app .cmdb kbd{display:inline-block;margin-inline-start:auto;font:500 11px/1 "IBM Plex Sans Arabic",system-ui,sans-serif;direction:ltr;padding:4px 6px;border-radius:6px;background:var(--soft);color:var(--mute)}
+ @media(hover:hover) and (pointer:fine){body.app .cmdb:hover{background:var(--card);box-shadow:0 0 0 1px #d6d7d2;color:var(--ink)}}
+ body.app .groups{display:block;order:2;flex:1;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:0 12px 14px}
+ body.app .ctl{order:3;display:flex;align-items:center;gap:6px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+ body.app .acct{order:-1;flex:1;padding:0;margin:0}
+ body.app .acct>button{width:100%;padding:4px 6px;border-radius:12px}
+ body.app .acct .nm{flex:1;text-align:start;max-width:none;white-space:nowrap}
+ body.app .acct .role{display:none}
+ body.app .menu{top:auto;bottom:66px;inset-inline-start:12px;inset-inline-end:auto}
+ body.app #toast{inset-inline-start:calc(var(--sw) + 16px)}
+}
+/* ⌘K command palette */
+.cmdk{width:min(640px,calc(100vw - 24px));max-height:min(72vh,600px);margin:12vh auto auto;border-radius:18px;overflow:hidden}
+.cmdk[open]{display:flex;flex-direction:column;animation:cmd-in .16s var(--ease-out)}
+@keyframes cmd-in{from{opacity:0;transform:scale(.98)}}
+.cmdk .qw{display:flex;align-items:center;gap:10px;padding:0 10px 0 16px;border-bottom:1px solid var(--line)}
+html[dir=rtl] .cmdk .qw{padding:0 16px 0 10px}
+.cmdk .qi{display:flex;color:var(--mute)}.cmdk .qi svg{width:20px;height:20px}
+.cmdk input{flex:1;border:0!important;outline:0;box-shadow:none;background:transparent!important;height:58px;min-height:58px!important;padding:0!important;font:inherit;font-size:16.5px!important;color:var(--ink2)}
+.cmdk .qx{min-height:32px;padding:2px 10px;border-radius:8px;background:var(--soft);color:var(--mute);font-size:12px}
+.cmdk ul{list-style:none;margin:0;padding:6px 8px 8px;overflow-y:auto;overscroll-behavior:contain;flex:1}
+.cmdk .cg{padding:10px 10px 4px;font-size:12px;font-weight:600;color:var(--mute)}
+.cmdk [role=option]{display:flex;align-items:center;gap:12px;padding:8px 10px;min-height:46px;border-radius:11px;cursor:pointer;color:var(--ink)}
+.cmdk [role=option] .ni{width:18px;height:18px;color:#7d828a}
+.cmdk [role=option] .tt{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cmdk [role=option] .s{flex:none;max-width:40%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12.5px;color:var(--mute)}
+.cmdk [role=option][aria-selected=true]{background:var(--soft);color:var(--ink2)}.cmdk [role=option][aria-selected=true] .ni{color:var(--ink2)}
+.cmdk mark{background:none;color:var(--ink2);font-weight:600}
+.cmdk .none{padding:26px 12px;text-align:center;color:var(--mute)}
+.cmdk .ft{display:flex;gap:16px;padding:9px 16px;border-top:1px solid var(--line);font-size:12px;color:var(--mute)}
+.cmdk .ft kbd{font:inherit;font-weight:600;color:var(--ink);direction:ltr;display:inline-block}
+@media(max-width:600px){.cmdk{width:calc(100vw - 16px);margin:calc(8px + env(safe-area-inset-top)) auto auto;border-radius:18px;max-height:calc(100dvh - 24px)}.cmdk[open]{animation:cmd-in .16s var(--ease-out)}.cmdk .ft{display:none}}
+@media(hover:none){.cmdk .ft{display:none}}
+@media(prefers-reduced-motion:reduce){.cmdk[open],body.app.navopen .groups{animation:fade-in .15s ease-out!important}}
+@media print{.side,.tabbar{display:none!important}body.app{padding:0!important}}
 </style></head>
 <body>
-<a class="skip" id="skip" href="#app"></a><nav aria-label="CrewV Office"><div class="in"><span class="brand"><span class="logo" aria-label="Crewv"><img alt="Crewv" src="logo.png" width="118" height="26" decoding="async"></span><b>Office</b></span><div id="nav" class="tabs"></div><div class="ctl"><button type="button" id="langBtn" class="lang" lang="en"></button><span class="acct" hidden><button type="button" id="acctBtn" aria-haspopup="true" aria-expanded="false" aria-controls="acctMenu"></button></span></div></div></nav><div class="menu" id="acctMenu" hidden></div><span id="sync" class="sync" role="status" aria-live="polite"></span>
+<a class="skip" id="skip" href="#app"></a><header class="side" id="side"><div class="sh"><a class="brand" href="#" aria-label="CrewV Office"><span class="logo"><img alt="Crewv" src="logo.png" width="118" height="26" decoding="async"></span><b>Office</b></a><button type="button" id="cmdBtn" class="cmdb" aria-haspopup="dialog" aria-controls="cmdk"></button><div class="ctl"><button type="button" id="langBtn" class="lang" lang="en"></button><span class="acct" hidden><button type="button" id="acctBtn" aria-haspopup="true" aria-expanded="false" aria-controls="acctMenu"></button></span></div></div><nav id="nav" class="groups" aria-label="CrewV Office"></nav></header><nav id="tabbar" class="tabbar" aria-label="CrewV Office"></nav><div class="navback" id="navBack" hidden></div><div class="menu" id="acctMenu" hidden></div><span id="sync" class="sync" role="status" aria-live="polite"></span>
 <main id="app" tabindex="-1"><div class="band"><div class="wrap"><h1>CrewV Office</h1><p class="mute">…</p></div></div></main>
 <dialog id="dlg" aria-labelledby="dlgT"><form id="dform" method="dialog"></form></dialog>
+<dialog id="cmdk" class="cmdk"><div class="qw"><span class="qi" id="cmdIc"></span><input id="cmdq" type="text" role="combobox" aria-expanded="true" aria-controls="cmdl" aria-autocomplete="list" autocomplete="off" spellcheck="false" enterkeyhint="go"><button type="button" class="qx" id="cmdX"></button></div><ul id="cmdl" role="listbox"></ul><div class="ft" id="cmdF"></div></dialog>
 <div id="toast" role="status" aria-live="polite"></div>
 <template id="sym"><img class="sym" alt="" src="sym.png" width="84" height="83" decoding="async"></template>
 <script>
@@ -316,7 +405,7 @@ function taskTable(list,hide){const cols=[['f',A('تثبيت','Pin'),'r',star,'v
  cols.push(['priority',A('الأولوية','Priority'),'s','pri'],['status',A('الحالة','Status'),'s','status'],['due',A('الموعد','Due'),'d'],['dep',A('تعتمد على','Depends on'),'r',r=>{if(!r.dep)return'';const ids=depIds(r).filter(d=>D.tasks[d]);if(!ids.length)return`<span class="dep mute">${esc(r.dep)}</span>`;const op=ids.filter(d=>D.tasks[d].status!=='مكتملة');return`<span class="dep ${op.length?'no':'ok'}">${op.length?A('تنتظر ','Waiting on '):'✓ '}${esc(r.dep)}</span>`}]);
  return T('tasks',cols,list,editBtn('tasks'),A('لا مهام هنا. أضف مهمة من الزر بالأعلى.','No tasks here. Add one with the button above.'),r=>r.due&&r.due<TODAY&&r.status!=='مكتملة'?'is-late':'')}
 const byDue=(a,b)=>(a.status==='مكتملة')-(b.status==='مكتملة')||((a.due||'9')<(b.due||'9')?-1:(a.due||'9')>(b.due||'9')?1:0);
-const head=(title,sub,btns)=>`<div class="head"><div><h1>${title}</h1>${sub?`<p class="mute" style="margin:4px 0 0">${sub}</p>`:''}</div>${btns?`<span style="display:flex;gap:8px;flex-wrap:wrap">${btns}</span>`:''}</div>`;
+let curNav='';const head=(title,sub,btns)=>{const g=curNav&&NAVG().find(x=>x[0]&&x[1].includes(curNav));return`<div class="head"><div>${g?`<p class="eyb">${g[0]}</p>`:''}<h1>${title}</h1>${sub?`<p class="mute" style="margin:4px 0 0">${sub}</p>`:''}</div>${btns?`<span style="display:flex;gap:8px;flex-wrap:wrap">${btns}</span>`:''}</div>`};
 /* ---------- views ---------- */
 const V={};
 V.home=()=>{const m=TM(),f=FIN();const act=projects().filter(p=>p.status==='نشط'||!p.status);const me=UI.me;const mine=me?m.open.filter(t=>t.assignee===me):[];const myWeek=mine.filter(t=>t.due&&t.due<=W7||t.focus).sort(byDue);
@@ -546,18 +635,84 @@ async function sendComment(){const fm=$('#cform'),ta=$('#cmt');if(!fm||!ta)retur
  const id=newId('C');fm.dataset.busy='1';const r={task:tid,by:UI.me||null,email:user?.email||null,text:text.slice(0,4000),at:nowISO(),mentions:mentionsIn(text)};
  DRAFT[tid]='';ta.value='';const ok=await put('comments',id,r);delete fm.dataset.busy;if(!ok){DRAFT[tid]=text;render()}}
 /* ---------- render ---------- */
-const NAV0=()=>[...(UI.me?[['today',A('يومي','My day')]]:[]),['home',A('الرئيسية','Home')],['projects',A('المشاريع','Projects')],['tasks',A('المهام','Tasks')],['team',A('الفريق','Team')],['finance',A('المالية','Finance')],['sales',A('المبيعات','Sales')],['goals',A('الأهداف','Goals')],['log',A('السجل','Log')],...(window.CI&&CI.level?[['compliance',A('الرخص والالتزام','Compliance')],['opps',A('الفرص والمزايا','Opportunities')]]:[]),['users',A('المستخدمون','Users')]];
+/* ---------- navigation: grouped sidebar, bottom tab bar, ⌘K ---------- */
+const NB={today:['يومي','My day'],home:['الرئيسية','Home'],projects:['المشاريع','Projects'],tasks:['المهام','Tasks'],goals:['الأهداف','Goals'],log:['السجل','Log'],sales:['المبيعات','Sales'],finance:['المالية','Finance'],opps:['الفرص والمزايا','Opportunities'],compliance:['الرخص والالتزام','Compliance'],team:['الفريق','Team'],users:['المستخدمون','Users']};
+const NAV0=()=>[...(UI.me?['today']:[]),'home','projects','tasks','goals','log','sales','finance',...(window.CI&&CI.level?['opps','compliance']:[]),'team','users'].map(k=>[k,A(...NB[k])]);
+const NAVG=()=>{const ok=new Set(NAV0().map(x=>x[0]).filter(k=>k!=='users'||isAdmin()));return[[null,['today','home']],[A('التنفيذ','Execution'),['projects','tasks','goals','log']],[A('الأعمال','Business'),['sales','finance','opps']],[A('الشركة','Company'),['compliance','team','users']]].map(([l,ks])=>[l,ks.filter(k=>ok.has(k))]).filter(g=>g[1].length)};
+const ICP={today:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/>',
+ home:'<path d="M3.5 10.2 12 3.5l8.5 6.7V19a1.5 1.5 0 0 1-1.5 1.5h-4v-6h-6v6H5A1.5 1.5 0 0 1 3.5 19z"/>',
+ projects:'<path d="M3.5 7A1.5 1.5 0 0 1 5 5.5h4l2 2.5h8A1.5 1.5 0 0 1 20.5 9.5V18a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 18z"/>',
+ tasks:'<rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><path d="m8.2 12.2 2.6 2.6 5-5.6"/>',
+ goals:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/>',
+ log:'<path d="M6 3.5h9l3.5 3.5v13.5H6z"/><path d="M9.5 11h5.5M9.5 14.5h5.5M9.5 18h3"/>',
+ sales:'<path d="m3.5 16.5 5.5-5.5 4 4 7.5-7.5"/><path d="M15 7.5h5.5V13"/>',
+ finance:'<rect x="3.5" y="5.5" width="17" height="14" rx="2.5"/><path d="M3.5 9.5h17M15.5 15h2"/>',
+ opps:'<path d="m12 3.5 2.5 5.4 5.9.7-4.4 4 1.2 5.9L12 16.6l-5.2 2.9L8 13.6l-4.4-4 5.9-.7z"/>',
+ compliance:'<path d="M12 3 4.5 6v5.6c0 4.5 3.1 8.2 7.5 9.4 4.4-1.2 7.5-4.9 7.5-9.4V6z"/><path d="m8.8 12.1 2.3 2.3 4.2-4.6"/>',
+ team:'<circle cx="9" cy="8.5" r="3.5"/><path d="M2.5 20c.6-3.5 3.2-5.5 6.5-5.5s5.9 2 6.5 5.5"/><path d="M15.8 5.2a3.5 3.5 0 0 1 0 6.6M18 14.9c1.9.8 3.1 2.5 3.5 5.1"/>',
+ users:'<circle cx="8" cy="15" r="4.5"/><path d="m11.3 11.7 8.7-8.7M16.5 6.5l3 3M14 9l2 2"/>',
+ more:'<circle cx="5.5" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="18.5" cy="12" r="1.5" fill="currentColor" stroke="none"/>',
+ search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/>',plus:'<path d="M12 5v14M5 12h14"/>',person:'<circle cx="12" cy="8.5" r="4"/><path d="M4.5 20.5c.8-4 3.8-6 7.5-6s6.7 2 7.5 6"/>',lang:'<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.4 3.5 5.3 3.5 8.5s-1.1 6.1-3.5 8.5c-2.4-2.4-3.5-5.3-3.5-8.5S9.6 5.9 12 3.5"/>',doc:'<path d="M6.5 3.5h7l4 4v13h-11z"/><path d="M13.5 3.5v4h4"/>'};
+const ico=k=>`<svg class="ni" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${ICP[k]||ICP.doc}</svg>`;
+const MAC=/Mac|iPhone|iPad|iPod/.test(navigator.platform||navigator.userAgent);
+let navOpen=false;
+function navSheet(o){navOpen=!!o;document.body.classList.toggle('navopen',navOpen);$('#navBack').hidden=!navOpen;const mb=$('#moreBtn');if(mb)mb.setAttribute('aria-expanded',String(navOpen));if(navOpen)setTimeout(()=>($('#nav a.on')||$('#nav a'))?.focus({preventScroll:true}),0)}
+function navRender(navOn){const LB=Object.fromEntries(NAV0()),un=unreadN(),late=TM().late.length;
+ const bdg=(k,tb)=>k==='today'&&un?`<span class="badge" aria-label="${A(`${un} إشارات جديدة`,`${un} new mentions`)}">${un}</span>`:k==='tasks'&&late&&!tb?`<span class="cnt" aria-label="${A(`${late} متأخرة`,`${late} overdue`)}">${late}</span>`:'';
+ const item=(k,tb)=>`<a href="#${k}" class="${k===navOn?'on':''}"${k===navOn?' aria-current="page"':''}>${ico(k)}<span class="l">${LB[k]}</span>${bdg(k,tb)}</a>`;
+ $('#nav').innerHTML=NAVG().map(([l,ks],i)=>`<div class="grp" role="group"${l?` aria-labelledby="ng${i}"`:` aria-label="${A('مساحتي','My space')}"`}>${l?`<p class="gl" id="ng${i}">${l}</p>`:''}${ks.map(k=>item(k)).join('')}</div>`).join('');
+ const TB=(UI.me?['today','home','tasks','projects']:['home','projects','tasks','finance']).filter(k=>LB[k]);const more=!TB.includes(navOn);
+ $('#tabbar').innerHTML=TB.map(k=>item(k,1)).join('')+`<button type="button" id="moreBtn" class="${more?'on':''}" aria-expanded="${navOpen}" aria-controls="nav">${ico('more')}<span class="l">${A('المزيد','More')}</span></button>`;
+ $('#cmdBtn').innerHTML=`${ico('search')}<span class="t">${A('ابحث أو انتقل…','Search or jump to…')}</span><kbd>${MAC?'⌘K':'Ctrl K'}</kbd>`;$('#cmdBtn').setAttribute('aria-label',A('بحث وانتقال سريع','Search and jump'))}
+$('#navBack').addEventListener('click',()=>navSheet(false));
+$('#side').addEventListener('click',e=>{if(navOpen&&!e.target.closest('#nav')){e.preventDefault();e.stopPropagation();navSheet(false)}},true);
+$('#tabbar').addEventListener('click',e=>{if(e.target.closest('#moreBtn')){e.preventDefault();navSheet(!navOpen)}});
+$('#nav').addEventListener('click',e=>{if(e.target.closest('a'))navSheet(false)});
+/* command palette */
+const norm=s=>String(s??'').toLowerCase().normalize('NFKD').replace(/[ً-ٰٟـ̀-ͯ]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه');
+let CMD={items:[],i:0};
+function cmdItems(q){const n=norm(q.trim()),out=[],has=(...xs)=>!n||xs.some(x=>norm(x).includes(n));const push=(g,arr,max)=>arr.slice(0,max).forEach(x=>out.push({g,...x}));
+ const nav=NAV0().filter(x=>x[0]!=='users'||isAdmin());
+ push(A('انتقل إلى','Go to'),nav.filter(([k])=>has(...NB[k],k)).map(([k,l])=>({ic:k,t:l,go:'#'+k})),20);
+ const acts=[];if(canEdit('tasks'))acts.push({ic:'plus',t:A('مهمة جديدة','New task'),kw:'new task اضافة مهمه جديده',fn:()=>openDlg('tasks')});if(canEdit('projects'))acts.push({ic:'plus',t:A('مشروع جديد','New project'),kw:'new project مشروع جديد',fn:()=>openDlg('projects')});if(canEdit('deals'))acts.push({ic:'plus',t:A('فرصة بيع جديدة','New deal'),kw:'new deal sale فرصه بيع',fn:()=>openDlg('deals')});
+ acts.push({ic:'lang',t:LANG==='en'?'التبديل إلى العربية':'Switch to English',kw:'language لغه english عربي',fn:()=>setLang(LANG==='en'?'ar':'en')});
+ push(A('إجراءات','Actions'),acts.filter(a=>has(a.t,a.kw)),6);
+ if(!n)return out;
+ push(A('المشاريع','Projects'),projects().filter(p=>has(p.name,p.id,p.code,p.outcome)).map(p=>({ic:'projects',t:p.name||p.id,s:p.id,go:'#project-'+encodeURIComponent(p.id)})),6);
+ push(A('الفريق','Team'),people().filter(p=>has(p.name,p.role,p.email)).map(p=>({ic:'person',t:p.name,s:A('عرض مهامه','View tasks'),fn:()=>{UI.f={q:'',project:'',assignee:p.id,pri:'',status:'',quick:'open'};saveUI();if(location.hash==='#tasks')render();else location.hash='tasks'}})),4);
+ const ts=L('tasks').filter(t=>has(t.title,t.id)).sort((a,b)=>(a.status==='مكتملة')-(b.status==='مكتملة')||String(a.due||'9').localeCompare(String(b.due||'9')));
+ push(A('المهام','Tasks'),ts.map(t=>({ic:'tasks',t:t.title||t.id,s:[t.id,t.status==='مكتملة'?VL(t.status):t.due?fd(t.due):''].filter(Boolean).join(' · '),go:'#task-'+encodeURIComponent(t.id)})),8);
+ if(window.CI&&CI.level&&CI.T){const en=LANG==='en',T=CI.T;
+  push(A('الالتزامات','Obligations'),(T.obl||[]).filter(o=>has(o.id,o.name_ar,o.name_en)).map(o=>({ic:'compliance',t:(en&&o.name_en)||o.name_ar||o.id,s:o.id,go:'#compliance/obligations/'+encodeURIComponent(o.id)})),5);
+  push(A('المستندات','Documents'),(T.docs||[]).filter(d=>has(d.id,d.title_ar,d.title_en)).map(d=>({ic:'doc',t:(en&&d.title_en)||d.title_ar||d.id,s:d.id,go:'#compliance/documents/'+encodeURIComponent(d.id)})),5);
+  push(A('الفرص والمزايا','Opportunities'),(T.opp||[]).filter(o=>has(o.id,o.program,o.program_en,o.entity)).map(o=>({ic:'opps',t:o.program||o.id,s:o.id,go:'#opps/all/'+encodeURIComponent(o.id)})),5)}
+ return out}
+const fd=d=>{const p=String(d).split('-');return p.length===3?`${+p[2]}/${+p[1]}`:d};
+function hl(t,q){const s=esc(t);const n=q.trim();if(!n)return s;const i=s.toLowerCase().indexOf(esc(n).toLowerCase());return i<0?s:s.slice(0,i)+'<mark>'+s.slice(i,i+esc(n).length)+'</mark>'+s.slice(i+esc(n).length)}
+function cmdDraw(){const q=$('#cmdq').value,L2=CMD.items=cmdItems(q);if(CMD.i>=L2.length)CMD.i=Math.max(0,L2.length-1);let g=null,h='';
+ L2.forEach((x,i)=>{if(x.g!==g){g=x.g;h+=`<li role="presentation" class="cg">${esc(g)}</li>`}h+=`<li role="option" id="co${i}" data-ci-i="${i}" aria-selected="${i===CMD.i}">${ico(x.ic)}<span class="tt">${hl(x.t,q)}</span>${x.s?`<span class="s">${esc(x.s)}</span>`:''}</li>`});
+ $('#cmdl').innerHTML=h||`<li class="none" role="presentation">${A('لا نتائج. جرّب كلمة أخرى أو رقم المهمة.','No results. Try another word or a task ID.')}</li>`;
+ $('#cmdq').setAttribute('aria-activedescendant',L2.length?'co'+CMD.i:'');$('#co'+CMD.i)?.scrollIntoView({block:'nearest'})}
+function cmdOpen(){if(mode!=='cloud')return;navSheet(false);menuOpen(false);const d=$('#cmdk');if(d.open)return;$('#cmdq').value='';CMD.i=0;$('#cmdq').placeholder=A('ابحث عن قسم أو مشروع أو مهمة أو مستند…','Search sections, projects, tasks, documents…');$('#cmdq').setAttribute('aria-label',A('بحث وانتقال سريع','Search and jump'));$('#cmdIc').innerHTML=ico('search');$('#cmdX').textContent=matchMedia('(hover:none)').matches?A('إلغاء','Cancel'):'Esc';$('#cmdX').setAttribute('aria-label',A('إغلاق','Close'));
+ $('#cmdF').innerHTML=A('<span><kbd>↑↓</kbd> للتنقل</span><span><kbd>Enter</kbd> للفتح</span><span><kbd>Esc</kbd> للإغلاق</span>','<span><kbd>↑↓</kbd> to move</span><span><kbd>Enter</kbd> to open</span><span><kbd>Esc</kbd> to close</span>');cmdDraw();d.showModal();$('#cmdq').focus()}
+function cmdRun(i){const x=CMD.items[i];if(!x)return;$('#cmdk').close();if(x.go){if(location.hash===x.go)render();else location.hash=x.go}else if(x.fn)x.fn()}
+$('#cmdBtn').addEventListener('click',cmdOpen);$('#cmdX').addEventListener('click',()=>$('#cmdk').close());
+$('#cmdk').addEventListener('click',e=>{if(e.target===e.currentTarget){e.currentTarget.close();return}const o=e.target.closest('[data-ci-i]');if(o)cmdRun(+o.dataset.ciI)});
+$('#cmdk').addEventListener('mousemove',e=>{const o=e.target.closest('[data-ci-i]');if(o&&+o.dataset.ciI!==CMD.i){CMD.i=+o.dataset.ciI;$('#cmdl').querySelectorAll('[role=option]').forEach(x=>x.setAttribute('aria-selected',String(x===o)));$('#cmdq').setAttribute('aria-activedescendant',o.id)}});
+$('#cmdq').addEventListener('input',()=>{CMD.i=0;cmdDraw()});
+$('#cmdq').addEventListener('keydown',e=>{const n=CMD.items.length;if(e.isComposing)return;if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(n){CMD.i=(CMD.i+(e.key==='ArrowDown'?1:-1)+n)%n;cmdDraw()}}else if(e.key==='Enter'){e.preventDefault();cmdRun(CMD.i)}else if(e.key==='Home'&&n&&!e.target.value){CMD.i=0;cmdDraw()}});
+document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&!e.altKey&&(e.key==='k'||e.key==='K'||e.code==='KeyK')){if(mode!=='cloud'||$('#dlg').open)return;e.preventDefault();const d=$('#cmdk');if(d.open)d.close();else cmdOpen()}else if(e.key==='Escape'&&navOpen){navSheet(false);$('#moreBtn')?.focus()}});
 let view='home',lastView=null;
 function render(){tick();MEMO={};const h=location.hash.slice(1);const pid=h.startsWith('project-')?decodeURIComponent(h.slice(8)):null;const tid=h.startsWith('task-')?decodeURIComponent(h.slice(5)):null;const hb=h.split('/')[0];view=pid?'project':tid?'task':V[hb]&&!(hb==='today'&&!UI.me)?hb:(UI.me&&mode==='cloud'&&!h?'today':'home');
- document.body.classList.toggle('ro',mode==='cloud'&&ACCESS==='viewer');document.body.classList.toggle('adm',isAdmin());acctRender();
- if(mode!=='cloud'){$('#nav').innerHTML='';const ae=document.activeElement;if(ae&&ae.closest&&ae.closest('#gform')&&mode==='auth'&&!gateMsg&&!gateInfo)return;$('#app').innerHTML=gate();lastView=null;document.title='CrewV Office';return}
+ document.body.classList.toggle('app',mode==='cloud');document.body.classList.toggle('ro',mode==='cloud'&&ACCESS==='viewer');document.body.classList.toggle('adm',isAdmin());acctRender();
+ if(mode!=='cloud'){$('#nav').innerHTML='';$('#tabbar').innerHTML='';navSheet(false);if($('#cmdk').open)$('#cmdk').close();const ae=document.activeElement;if(ae&&ae.closest&&ae.closest('#gform')&&mode==='auth'&&!gateMsg&&!gateInfo)return;$('#app').innerHTML=gate();lastView=null;document.title='CrewV Office';return}
  const NAV=NAV0().filter(x=>x[0]!=='users'||isAdmin());
- const un=unreadN();const navOn=view==='project'?'projects':view==='task'?(backTo.startsWith('project-')?'projects':NAV.some(x=>x[0]===backTo)?backTo:'tasks'):view;
- $('#nav').innerHTML=NAV.map(([k,l])=>`<a href="#${k}" class="${k===navOn?'on':''}"${k===view?' aria-current="page"':''}>${l}${k==='today'&&un?`<span class="badge" aria-label="${A(`${un} إشارات جديدة`,`${un} new mentions`)}">${un}</span>`:''}</a>`).join('');
+ const navOn=view==='project'?'projects':view==='task'?(backTo.startsWith('project-')?'projects':NAV.some(x=>x[0]===backTo)?backTo:'tasks'):view;
+ curNav=navOn;navRender(navOn);
  const cur=NAV.find(x=>x[0]===navOn);if(view==='task'&&D.tasks[tid]){const r=READ();const ids=L('comments').filter(c=>c.task===tid&&(c.mentions||[]).includes(UI.me)&&isUnread(c,r)).map(c=>c.id);if(ids.length){r.ids.push(...ids);setRead(r)}}document.title=(view==='task'&&D.tasks[tid]?D.tasks[tid].title+' · ':cur&&view!=='home'?cur[1]+' · ':'')+'CrewV Office';
  const y=scrollY,ae=document.activeElement,fk=ae&&ae.dataset&&ae.dataset.f;$('#app').innerHTML=pid?projectPage(pid):tid?taskPage(tid):V[view]();scrollTo(0,y);
  if(fk){const el=document.querySelector(`[data-f="${fk}"]`);if(el){el.focus();if(el.type==='search')el.setSelectionRange(el.value.length,el.value.length)}}else if(ae&&ae.id&&ae!==document.body&&!$('#dlg').open){const el=document.getElementById(ae.id);if(el&&el!==ae&&el.focus){el.focus();if(typeof el.value==='string'&&el.setSelectionRange)try{el.setSelectionRange(el.value.length,el.value.length)}catch(e){}}}
- const key=pid?'p'+pid:tid?'t'+tid:h.split('/').slice(0,2).join('/')||view;if(lastView!==key){if(tid)actAll=false;else backTo=pid?'project-'+encodeURIComponent(pid):view;scrollTo(0,0);lastView=key;$('#nav .on')?.scrollIntoView({block:'nearest',inline:'nearest'})}}
+ const key=pid?'p'+pid:tid?'t'+tid:h.split('/').slice(0,2).join('/')||view;if(lastView!==key){if(tid)actAll=false;else backTo=pid?'project-'+encodeURIComponent(pid):view;scrollTo(0,0);lastView=key}}
 /* a teammate's change arrives while you are typing: wait until you leave the field */
 let pendingRender=false;
 const busy=()=>{const a=document.activeElement;return $('#dlg').open||!!(a&&a.matches&&a.matches('input.cell,textarea,[data-set],input[data-f],#subin,#qadd input,.drawer input,.drawer select,[data-cif]'))};
@@ -565,7 +720,7 @@ function soft(){if(busy()){pendingRender=true;return}render()}
 document.addEventListener('focusout',()=>setTimeout(()=>{if(pendingRender&&!busy()){pendingRender=false;render()}},0));
 $('#dlg').addEventListener('click',e=>{if(e.target===e.currentTarget)e.currentTarget.close()});
 $('#dlg').addEventListener('close',()=>setTimeout(()=>{if(pendingRender&&!busy()){pendingRender=false;render()}},0));
-addEventListener('hashchange',()=>{menuOpen(false);render()});
+addEventListener('hashchange',()=>{menuOpen(false);navSheet(false);render()});
 $('#skip').addEventListener('click',e=>{e.preventDefault();$('#app').focus()});
 document.addEventListener('change',e=>{const el=e.target;
  if(el.dataset.c&&el.dataset.k){if(el.dataset.k==='title'&&!el.value.trim()){render();return}const v=parse(el.dataset.t,el.value);if(el.dataset.c==='people'&&el.dataset.k==='email'&&v){const dup=L('people').find(p=>p.id!==el.dataset.i&&(p.email||'').toLowerCase()===v);if(dup){toast(A('هذا البريد مستخدم لعضو آخر: ','This email is already used by: ')+dup.name);render();return}}put(el.dataset.c,el.dataset.i,{[el.dataset.k]:v});return}

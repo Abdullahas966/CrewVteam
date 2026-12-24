@@ -1,6 +1,8 @@
 // Local stand-in for Supabase (auth + storage) in front of PostgREST, for end-to-end UI tests only.
 const http=require('http'),fs=require('fs'),path=require('path'),crypto=require('crypto');const {Pool}=require('pg');
 const SECRET='e2e-secret-e2e-secret-e2e-secret-0123456789';const ROOT=process.argv[2];const DB=process.argv[3]||'crewv_e2e';
+// the production policy, with this local server in place of Supabase
+const CSP=JSON.parse(fs.readFileSync(path.join(ROOT,'../vercel.json'))).headers.flatMap(h=>h.headers).find(h=>h.key==='Content-Security-Policy').value.replace(/https:\/\/\*\.supabase\.co/g,'http://localhost:8080').replace(/wss:\/\/\*\.supabase\.co/g,'ws://localhost:8080');
 const pool=new Pool({connectionString:`postgres://postgres:pg@127.0.0.1:5432/${DB}`});
 const b64=o=>Buffer.from(typeof o==='string'?o:JSON.stringify(o)).toString('base64url');
 const jwt=c=>{const h=b64({alg:'HS256',typ:'JWT'}),p=b64(c);return h+'.'+p+'.'+crypto.createHmac('sha256',SECRET).update(h+'.'+p).digest('base64url')};
@@ -28,5 +30,5 @@ http.createServer(async(req,res)=>{try{
     files.set(bucket+'/'+name,{buf:b,type:req.headers['content-type']});return J(res,200,{Key:bucket+'/'+name,Id:crypto.randomUUID()})}
   if(p.startsWith('/realtime/')){res.writeHead(404);return res.end()}
   let f=path.join(ROOT,p==='/'?'index.html':p);if(!f.startsWith(ROOT)||!fs.existsSync(f)){res.writeHead(404);return res.end()}
-  res.writeHead(200,{'content-type':MIME[path.extname(f)]||'application/octet-stream'});fs.createReadStream(f).pipe(res)
+  res.writeHead(200,{'content-type':MIME[path.extname(f)]||'application/octet-stream','content-security-policy':CSP});fs.createReadStream(f).pipe(res)
 }catch(e){console.error(e);J(res,500,{message:String(e.message)})}}).listen(8080,()=>console.log('gw on 8080'));

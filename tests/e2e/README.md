@@ -7,3 +7,5 @@ Runs the real app against a local Postgres with a tiny Supabase stand-in (`gw.js
 3. `node flow.js` prints PASS/FAIL for each step and exits with the number of failures.
 
 The JWT secret here is a throwaway value for local testing only.
+
+`stub.sql` stands in for what Supabase provides (auth, storage, Vault, pg_net); load it first. After `ci-002`, load `team-001`, then on a fresh database each: `node team.js` (section access and email through the UI) and `psql -v ON_ERROR_STOP=1 -f ../team-access.sql` (the same rules at the database). `gw.js` serves the app with the Content-Security-Policy from `vercel.json`.
